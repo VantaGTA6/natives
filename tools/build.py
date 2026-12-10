@@ -1,6 +1,6 @@
-"""Valida o catalogo e gera site/data.js.
+"""Validate the catalog and generate docs/data.js.
 
-Uso: python -I tools/build.py
+Usage: python -I tools/build.py
 """
 import hashlib
 import json
@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "vise-1.0.2.1.json"
+SIGS = ROOT / "data" / "vise-signatures-1.0.2.1.json"
 OUT = ROOT / "docs" / "data.js"
 
 NAME_RE = re.compile(r"^[A-Z][A-Z0-9_]*::[A-Z0-9_]+$")
@@ -22,57 +23,84 @@ def fail(msg):
     sys.exit(1)
 
 
-def main():
+def load_catalog():
     raw = DATA.read_bytes()
     doc = json.loads(raw.decode("utf-8-sig"))
-
     if doc.get("schema") != "vise.native_map.v1":
-        fail("schema inesperado: " + str(doc.get("schema")))
-    if not re.fullmatch(r"\d+\.\d+\.\d+\.\d+", doc.get("build", "")):
-        fail("build invalido: " + str(doc.get("build")))
-
+        fail("unexpected schema: " + str(doc.get("schema")))
     natives = doc.get("natives") or []
     if not natives:
-        fail("catalogo vazio")
-
+        fail("empty catalog")
     names, hashes = set(), set()
     for i, n in enumerate(natives):
-        for k in ("hash", "name", "rva"):
-            if k not in n:
-                fail("entrada " + str(i) + " sem campo " + k)
         if set(n) != {"hash", "name", "rva"}:
-            fail("entrada " + str(i) + " com campos extras: " + str(sorted(set(n) - {"hash", "name", "rva"})))
+            fail("entry %d has unexpected fields" % i)
         if not NAME_RE.match(n["name"]):
-            fail("nome invalido: " + n["name"])
+            fail("invalid name: " + n["name"])
         if not HASH_RE.match(n["hash"]):
-            fail("hash invalido: " + n["hash"])
+            fail("invalid hash: " + n["hash"])
         if not RVA_RE.match(n["rva"]):
-            fail("rva invalido: " + n["rva"])
-        if n["name"] in names:
-            fail("nome duplicado: " + n["name"])
-        if n["hash"] in hashes:
-            fail("hash duplicado: " + n["hash"])
+            fail("invalid rva: " + n["rva"])
+        if n["name"] in names or n["hash"] in hashes:
+            fail("duplicate name or hash: " + n["name"])
         names.add(n["name"])
         hashes.add(n["hash"])
+    return doc, natives
 
-    if len(hashes) != len(natives) or len(names) != len(natives):
-        fail("hash ou nome nao unico")
 
-    payload = {
+def load_signatures(catalog_hashes):
+    if not SIGS.exists():
+        return {}, "0.0000000000000000"
+    raw = SIGS.read_bytes()
+    doc = json.loads(raw.decode("utf-8-sig"))
+    if doc.get("schema") != "vanta.native-signatures.v1":
+        fail("unexpected signatures schema: " + str(doc.get("schema")))
+    out = {}
+    for s in doc.get("signatures") or []:
+        h = s["hash"].upper()
+        if h not in catalog_hashes:
+            fail("signature for unknown hash: " + h)
+        if not (s.get("sig") or s.get("compact")):
+            fail("signature entry without sig or compact: " + h)
+        out[h] = s
+    return out, hashlib.sha256(raw).hexdigest().upper()
+
+
+def main():
+    doc, natives = load_catalog()
+    hashes = {n["hash"].upper() for n in natives}
+    sigs, sig_digest = load_signatures(hashes)
+
+    payload = []
+    for n in sorted(natives, key=lambda x: x["name"]):
+        item = {"name": n["name"], "hash": n["hash"], "rva": n["rva"]}
+        s = sigs.get(n["hash"].upper())
+        if s:
+            if s.get("sig"):
+                item["sig"] = s["sig"]
+            if s.get("compact"):
+                item["sigc"] = s["compact"]
+            item["sigsrc"] = s.get("source", "")
+            if s.get("confidence"):
+                item["sigconf"] = s["confidence"]
+        payload.append(item)
+
+    body = {
         "build": doc["build"],
         "source": doc.get("source", ""),
-        "natives": sorted(
-            ({"name": n["name"], "hash": n["hash"], "rva": n["rva"]} for n in natives),
-            key=lambda n: n["name"],
-        ),
+        "sigsha": sig_digest[:16],
+        "natives": payload,
     }
-    body = "window.VANTA_DATA = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n"
-    OUT.write_text(body, encoding="utf-8")
+    txt = "window.VANTA_DATA = " + json.dumps(body, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    OUT.write_text(txt, encoding="utf-8")
 
     ns = {n["name"].split("::")[0] for n in natives}
-    print("build " + doc["build"] + " | " + str(len(natives)) + " natives | " + str(len(ns)) + " namespaces")
-    print("data sha256: " + hashlib.sha256(raw).hexdigest().upper())
-    print("gerado: docs/data.js (" + str(round(OUT.stat().st_size / 1024, 1)) + " KB)")
+    with_sig = sum(1 for p in payload if "sig" in p or "sigc" in p)
+    print("build %s | %d natives | %d namespaces" % (doc["build"], len(natives), len(ns)))
+    print("catalog sha256: " + hashlib.sha256(DATA.read_bytes()).hexdigest().upper())
+    print("signatures: %d (%d sha256)" % (len(sigs), len(sig_digest)))
+    print("natives with signature: %d/%d (%.1f%%)" % (with_sig, len(natives), 100.0 * with_sig / len(natives)))
+    print("generated: docs/data.js (%.1f KB)" % (OUT.stat().st_size / 1024))
 
 
 if __name__ == "__main__":

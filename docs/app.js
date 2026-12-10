@@ -9,7 +9,11 @@
 
   var items = DATA.natives.map(function (n) {
     var parts = n.name.split("::");
-    return { ns: parts[0], fn: n.name, hash: n.hash, rva: n.rva };
+    return {
+      ns: parts[0], fn: n.name, hash: n.hash, rva: n.rva,
+      sig: n.sig || "", sigc: n.sigc || "",
+      conf: n.sigconf || "", src: n.sigsrc || ""
+    };
   });
   items.sort(function (a, b) { return a.fn < b.fn ? -1 : a.fn > b.fn ? 1 : 0; });
 
@@ -21,10 +25,12 @@
     nsSel.appendChild(o);
   });
 
+  var withSig = items.filter(function (it) { return it.sig || it.sigc; }).length;
   document.getElementById("build").textContent = "build " + (DATA.build || "?");
   document.getElementById("counts").textContent =
-    items.length.toLocaleString("en-US") + " natives - " +
-    Object.keys(nsCount).length + " namespaces";
+    items.length.toLocaleString("en-US") + " natives | " +
+    Object.keys(nsCount).length + " namespaces | " +
+    withSig.toLocaleString("en-US") + " with signature";
 
   var current = -1;
 
@@ -36,18 +42,13 @@
     var term = q.value.trim().toLowerCase();
     var ns = nsSel.value;
     var out = [];
-    for (var i = 0; i < items.length && out.length < LIMIT; i++) {
+    var total = 0;
+    for (var i = 0; i < items.length; i++) {
       var it = items[i];
       if (ns && it.ns !== ns) continue;
       if (term && it.fn.toLowerCase().indexOf(term) < 0 && it.hash.toLowerCase().indexOf(term) < 0) continue;
-      out.push(it);
-    }
-    var total = 0;
-    for (var j = 0; j < items.length; j++) {
-      var t = items[j];
-      if (ns && t.ns !== ns) continue;
-      if (term && t.fn.toLowerCase().indexOf(term) < 0 && t.hash.toLowerCase().indexOf(term) < 0) continue;
       total++;
+      if (out.length < LIMIT) out.push(it);
     }
     hint.textContent = total + (total === 1 ? " result" : " results") +
       (total > LIMIT ? " (showing " + LIMIT + ")" : "");
@@ -55,7 +56,8 @@
     out.forEach(function (it) {
       var li = document.createElement("li");
       li.dataset.fn = it.fn;
-      li.innerHTML = "<span class=nm>" + esc(it.fn) + "</span><span class=hs>" + esc(it.hash) + "</span>";
+      var dot = (it.sig || it.sigc) ? "<span class=dot title=\"has signature\">+</span>" : "<span class=dot off></span>";
+      li.innerHTML = dot + "<span class=nm>" + esc(it.fn) + "</span><span class=hs>" + esc(it.hash) + "</span>";
       frag.appendChild(li);
     });
     list.innerHTML = "";
@@ -66,22 +68,44 @@
     var it = null;
     for (var i = 0; i < items.length; i++) if (items[i].fn === fn) { it = items[i]; break; }
     if (!it) { detail.innerHTML = "<div class=empty><h2>Not found</h2></div>"; return; }
-    var rows = [".list li"];
     var lis = list.children;
     for (var k = 0; k < lis.length; k++) lis[k].classList.toggle("on", lis[k].dataset.fn === fn);
-    detail.innerHTML =
-      "<div class=ns-tag>" + esc(it.ns) + "</div>" +
-      "<h1>" + esc(it.fn.split("::")[1]) + "</h1>" +
+
+    var short = it.fn.split("::")[1];
+    var sigText = it.sig || it.sigc;
+    var ret = "";
+    if (sigText && sigText.indexOf("->") >= 0) ret = sigText.split("->")[1].trim();
+
+    var html = "<div class=ns-tag>" + esc(it.ns) + "</div>" +
+      "<h1>" + esc(short) + "</h1>" +
       "<dl>" +
       "<dt>Native</dt><dd>" + esc(it.fn) + "</dd>" +
       "<dt>Hash (64-bit)</dt><dd>" + esc(it.hash) + "</dd>" +
-      "<dt>Handler RVA</dt><dd>" + esc(it.rva) + "</dd>" +
-      "<dt>Parameters</dt><dd>not documented</dd>" +
-      "</dl>" +
-      "<div class=note><strong>No signature.</strong> Argument count and types " +
-      "have not been verified for this function. Validate in game before trusting the call.</div>" +
-      "<h3 style=\"font-size:14px;margin:22px 0 8px\">Luau call (VISE runtime)</h3>" +
-      "<pre>" + esc("local r = " + it.ns + "." + it.fn.split("::")[1] + "(...)") + "</pre>";
+      "<dt>Handler RVA</dt><dd>" + esc(it.rva) + "</dd>";
+
+    if (sigText) {
+      html += "<dt>Returns</dt><dd>" + esc(ret || "void") + "</dd>";
+      if (it.conf) html += "<dt>Confidence</dt><dd>" + esc(it.conf) + "</dd>";
+      if (it.src) html += "<dt>Source</dt><dd>" + esc(it.src) + "</dd>";
+    } else {
+      html += "<dt>Signature</dt><dd>not documented</dd>";
+    }
+    html += "</dl>";
+
+    if (sigText) {
+      html += "<h3>Signature</h3><pre>" + esc(sigText) + "</pre>";
+      html += "<div class=noteok><strong>Disassembly-derived.</strong> " +
+        "Transcribed from VISE handler analysis. Types are inferred from " +
+        "instruction usage, not from an official header. Confirm behaviour in game.</div>";
+    } else {
+      html += "<div class=note><strong>No signature.</strong> Argument count and types " +
+        "have not been verified for this function. Validate in game before trusting the call.</div>";
+    }
+
+    html += "<h3>Luau call (VISE runtime)</h3>" +
+      "<pre>" + esc("local r = " + it.ns + "." + short + "(...)") + "</pre>";
+
+    detail.innerHTML = html;
     location.hash = encodeURIComponent(fn);
     current = fn;
   }

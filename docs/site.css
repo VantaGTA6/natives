@@ -43,3 +43,10 @@ main{min-width:0}
 .list .nm{min-width:0;flex:1}
 .detail-panel{min-width:0}
 th,td,dd,dt{min-width:0}
+
+/* signature indicators */
+.list li{display:flex;align-items:baseline;gap:8px}
+.dot{flex:0 0 auto;width:10px;font:11px var(--mono);color:var(--ok);text-align:center}
+.dot.off{opacity:0}
+.noteok{margin-top:18px;padding:12px 14px;border:1px solid rgba(63,185,80,.35);background:rgba(63,185,80,.07);border-radius:10px;color:var(--ok);font-size:13px}
+h3{font-size:14px;margin:22px 0 8px;color:var(--fg)}
