@@ -130,8 +130,9 @@ local function probe_and_unlock()
         return
     end
 
+    -- Health is normalised 0..1 in this build (a pristine car reads exactly 1.0), not 0..1000.
     local text = string.format("Doors unlocked (lock %d) | engine %.1f%% | body %.1f%% | broken parts %d",
-        lock_value, engine / 10.0, body / 10.0, parts)
+        lock_value, engine * 100.0, body * 100.0, parts)
     log(string.format("vehicle ok | lock(%d): %s | hotwire: %s | engine %.1f | body %.1f | parts %d",
         lock_value, tostring(ok_lock), tostring(ok_hw), engine, body, parts))
     notify(text)
