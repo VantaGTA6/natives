@@ -6,7 +6,7 @@
 -- Feedback uses the game's own hint box (vise.gameui via game_ui). The VISE overlay
 -- draw_text path renders nothing on this install, so it is not used.
 
-local VERSION = "0.4.0"
+local VERSION = "0.5.0"
 
 local DEFAULT_DENSITY = 0.0
 local DEFAULT_PED_DENSITY = 0.2
@@ -83,6 +83,8 @@ end
 
 local key_toggle = bind("NUMPAD7")
 local key_probe = bind("NUMPAD8")
+local key_damage = bind("NUMPAD9")
+local key_repair = bind("NUMPAD6")
 
 local function call(name: string, sig: string, ...): (boolean, any)
     return pcall(vise.native.call, name, sig, ...)
@@ -138,6 +140,44 @@ local function probe_and_unlock()
     notify(text)
 end
 
+-- A scrapped-car state: what a vehicle looks like after a hard crash, to prove the
+-- maintenance loop before any parts economy is built on top of it.
+local function damage_vehicle()
+    local veh = current_vehicle()
+    if veh == nil then
+        notify("No vehicle: get inside a car first.")
+        return
+    end
+    call("VEHICLE::SET_VEHICLE_ENGINE_HEALTH", "h,f32->", veh, 0.25)
+    call("VEHICLE::SET_VEHICLE_BODY_HEALTH", "h,f32->", veh, 0.45)
+    call("VEHICLE::SET_VEHICLE_TYRE_BURST", "h,i32,b,f32->", veh, 0, true, 1.0)
+    local ok, engine = call("VEHICLE::GET_VEHICLE_ENGINE_HEALTH", "h->f32", veh)
+    local ok_b, body = call("VEHICLE::GET_VEHICLE_BODY_HEALTH", "h->f32", veh)
+    if ok and ok_b then
+        log(string.format("damaged: engine %.2f | body %.2f", engine, body))
+        notify(string.format("Damaged: engine %.0f%% | body %.0f%% | one tyre burst. NUMPAD6 to repair.",
+            engine * 100.0, body * 100.0))
+    end
+end
+
+local function repair_vehicle()
+    local veh = current_vehicle()
+    if veh == nil then
+        notify("No vehicle: get inside a car first.")
+        return
+    end
+    -- Individual setters, not SET_VEHICLE_FIXED: a real repair will be per part, and this
+    -- path keeps the same shape the parts system will use.
+    call("VEHICLE::SET_VEHICLE_ENGINE_HEALTH", "h,f32->", veh, 1.0)
+    call("VEHICLE::SET_VEHICLE_BODY_HEALTH", "h,f32->", veh, 1.0)
+    local ok, engine = call("VEHICLE::GET_VEHICLE_ENGINE_HEALTH", "h->f32", veh)
+    local ok_b, body = call("VEHICLE::GET_VEHICLE_BODY_HEALTH", "h->f32", veh)
+    if ok and ok_b then
+        log(string.format("repaired: engine %.2f | body %.2f", engine, body))
+        notify(string.format("Repaired: engine %.0f%% | body %.0f%%", engine * 100.0, body * 100.0))
+    end
+end
+
 if not vise.native.available() then
     log("native runtime unavailable, nothing to do")
     return
@@ -158,6 +198,10 @@ vise.on_tick(function(_dt: number)
         end
     elseif key_probe() then
         probe_and_unlock()
+    elseif key_damage() then
+        damage_vehicle()
+    elseif key_repair() then
+        repair_vehicle()
     end
 
     if enabled then
