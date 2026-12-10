@@ -33,6 +33,12 @@ local density = read_number("density", DEFAULT_DENSITY)
 local ped_density = read_number("ped_density", DEFAULT_PED_DENSITY)
 local lock_value = read_number("lock", DEFAULT_LOCK)
 
+-- Some builds expect the hotwire flag inverted; keep it adjustable instead of guessing twice.
+local hotwire_off = vise.storage.get("hotwire_off")
+if type(hotwire_off) ~= "boolean" then
+    hotwire_off = false
+end
+
 local enabled = vise.storage.get("enabled")
 if type(enabled) ~= "boolean" then
     enabled = true
@@ -72,8 +78,8 @@ local function probe_and_unlock()
     local ok_lock, err = call("VEHICLE::SET_VEHICLE_DOORS_LOCKED", "h,i32->", veh, lock_value)
     log("doors locked with value " .. tostring(lock_value) .. ": " .. (if ok_lock then "ok" else tostring(err)))
 
-    local ok_hw, err2 = call("VEHICLE::SET_VEHICLE_NEEDS_TO_BE_HOTWIRED", "h,b->", veh, false)
-    log("hotwire disabled: " .. (if ok_hw then "ok" else tostring(err2)))
+    local ok_hw, err2 = call("VEHICLE::SET_VEHICLE_NEEDS_TO_BE_HOTWIRED", "h,b->", veh, not hotwire_off)
+    log("hotwire flag " .. tostring(not hotwire_off) .. ": " .. (if ok_hw then "ok" else tostring(err2)))
 
     local ok_e, engine = call("VEHICLE::GET_VEHICLE_ENGINE_HEALTH", "h->f32", veh)
     local ok_b, body = call("VEHICLE::GET_VEHICLE_BODY_HEALTH", "h->f32", veh)

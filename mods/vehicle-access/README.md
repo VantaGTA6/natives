@@ -24,8 +24,8 @@ instead of trusting it, and says so in the log when the shape is rejected.
    128-bit handle) and then `h,i32->h`. One change per run.
 3. If the handle works but the door stays locked, the lock enum is different: change the
    `lock` value in `<scripts_dir>/.data/vehicle-access.json` (try 0, 2, 3, 4) and press F8 again.
-4. If the door opens but the car engine dies immediately, the hotwire flag is inverted:
-   set `hotwire` handling to `true` in the source.
+4. If the door opens but the car engine dies immediately, the hotwire flag is inverted: set
+   `hotwire_off` to `true` in `<scripts_dir>/.data/vehicle-access.json` and press F8 again.
 
 ## Known unknowns
 
