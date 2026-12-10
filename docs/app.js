@@ -12,7 +12,8 @@
     return {
       ns: parts[0], fn: n.name, hash: n.hash, rva: n.rva,
       sig: n.sig || "", sigc: n.sigc || "",
-      conf: n.sigconf || "", src: n.sigsrc || ""
+      conf: n.sigconf || "", src: n.sigsrc || "",
+      x: n.x || null, ev: n.ev || null
     };
   });
   items.sort(function (a, b) { return a.fn < b.fn ? -1 : a.fn > b.fn ? 1 : 0; });
@@ -26,16 +27,30 @@
   });
 
   var withSig = items.filter(function (it) { return it.sig || it.sigc; }).length;
+  var withX = items.filter(function (it) { return it.x; }).length;
   document.getElementById("build").textContent = "build " + (DATA.build || "?");
   document.getElementById("counts").textContent =
     items.length.toLocaleString("en-US") + " natives | " +
     Object.keys(nsCount).length + " namespaces | " +
-    withSig.toLocaleString("en-US") + " with signature";
+    withSig.toLocaleString("en-US") + " signed | " +
+    withX.toLocaleString("en-US") + " cross-checked";
 
   var current = -1;
 
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function cells(sig) {
+    if (!sig || sig.indexOf("(") < 0) return null;
+    var inside = sig.slice(sig.indexOf("(") + 1, sig.lastIndexOf(")"));
+    var args = inside.split(",").filter(function (a) { return a.trim(); });
+    var n = 0;
+    args.forEach(function (a) {
+      var t = a.replace(/\*/g, "").trim().split(/\s+/)[0].toLowerCase();
+      n += (t === "vector3" || t === "v3") ? 3 : 1;
+    });
+    return n;
   }
 
   function render() {
@@ -56,8 +71,11 @@
     out.forEach(function (it) {
       var li = document.createElement("li");
       li.dataset.fn = it.fn;
-      var dot = (it.sig || it.sigc) ? "<span class=dot title=\"has signature\">+</span>" : "<span class=dot off></span>";
-      li.innerHTML = dot + "<span class=nm>" + esc(it.fn) + "</span><span class=hs>" + esc(it.hash) + "</span>";
+      var marks = [];
+      if (it.sig || it.sigc) marks.push("+");
+      if (it.x) marks.push("x");
+      li.innerHTML = "<span class=dot>" + marks.join("") + "</span>" +
+        "<span class=nm>" + esc(it.fn) + "</span><span class=hs>" + esc(it.hash) + "</span>";
       frag.appendChild(li);
     });
     list.innerHTML = "";
@@ -100,6 +118,27 @@
     } else {
       html += "<div class=note><strong>No signature.</strong> Argument count and types " +
         "have not been verified for this function. Validate in game before trusting the call.</div>";
+    }
+
+    if (it.x || it.ev) {
+      html += "<h3>Independent checks</h3>";
+      if (it.x) {
+        var xc = cells(sigText);
+        var verdict = "";
+        if (xc !== null && it.x.a !== null && it.x.a !== undefined) {
+          verdict = xc === it.x.a
+            ? "<span class=ok>matches the signature (" + xc + " cells)</span>"
+            : "<span class=bad>differs: signature uses " + xc + " cells</span>";
+        }
+        html += "<p class=chk><b>ScriptHook VI</b> (same build, CC BY 4.0): " +
+          esc(it.x.a) + " argument cells" +
+          (it.x.c ? ", tier <code>" + esc(it.x.c) + "</code>" : "") + " " + verdict + "</p>";
+      }
+      if (it.ev) {
+        html += "<p class=chk><b>VISE deep RE</b>: " + esc(it.ev.a) + " argument cells, " +
+          esc(it.ev.r) + " return cells, confidence <code>" + esc(it.ev.c) + "</code>" +
+          (it.ev.n ? ", proposed name <code>" + esc(it.ev.n) + "</code>" : "") + "</p>";
+      }
     }
 
     html += "<h3>Luau call (VISE runtime)</h3>" +
