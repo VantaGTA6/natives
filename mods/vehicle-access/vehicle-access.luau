@@ -12,7 +12,7 @@
 -- lands on the next tick. Reading back in the same tick returns the previous value,
 -- which is why every write below is followed by a deferred read.
 
-local VERSION = "0.7.0"
+local VERSION = "0.8.0"
 
 local DEFAULT_DENSITY = 0.0
 local DEFAULT_PED_DENSITY = 0.2
@@ -175,8 +175,10 @@ local function damage_vehicle()
         notify("No vehicle: get inside a car first.")
         return
     end
-    call("VEHICLE::SET_VEHICLE_ENGINE_HEALTH", "h,f32->", veh, 0.6)
-    call("VEHICLE::SET_VEHICLE_BODY_HEALTH", "h,f32->", veh, 0.6)
+    -- The getter is normalised 0..1 but the setter takes the old 0..1000 scale: passing
+    -- 0.6 there means 0.06%, which killed the engine and set the car on fire.
+    call("VEHICLE::SET_VEHICLE_ENGINE_HEALTH", "h,f32->", veh, 600.0)
+    call("VEHICLE::SET_VEHICLE_BODY_HEALTH", "h,f32->", veh, 600.0)
     call("VEHICLE::SET_VEHICLE_TYRE_BURST", "h,i32,b,f32->", veh, 0, true, 1.0)
     defer(READ_DELAY, function()
         report(veh, "Damaged", " - NUMPAD6 to repair")
@@ -191,8 +193,8 @@ local function repair_vehicle()
     end
     -- Per-part setters rather than SET_VEHICLE_FIXED: the parts economy will repair one
     -- part at a time, and this keeps the same shape.
-    call("VEHICLE::SET_VEHICLE_ENGINE_HEALTH", "h,f32->", veh, 1.0)
-    call("VEHICLE::SET_VEHICLE_BODY_HEALTH", "h,f32->", veh, 1.0)
+    call("VEHICLE::SET_VEHICLE_ENGINE_HEALTH", "h,f32->", veh, 1000.0)
+    call("VEHICLE::SET_VEHICLE_BODY_HEALTH", "h,f32->", veh, 1000.0)
     for i = 0, 3 do
         call("VEHICLE::SET_VEHICLE_TYRE_FIXED", "h,i32->", veh, i)
     end
