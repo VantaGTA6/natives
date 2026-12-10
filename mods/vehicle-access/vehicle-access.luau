@@ -1,16 +1,24 @@
 -- Vanta Vehicle Access - phase 1 of the survival stack.
 --
 -- NUMPAD7  toggle the traffic-density system
--- NUMPAD8  probe the current vehicle, unlock it, report its condition
+-- NUMPAD8  unlock the current vehicle and report its condition
+-- NUMPAD9  damage it (engine, body, one tyre) to test the maintenance loop
+-- NUMPAD6  repair it
 --
--- Feedback uses the game's own hint box (vise.gameui via game_ui). The VISE overlay
--- draw_text path renders nothing on this install, so it is not used.
+-- Feedback uses the game's own hint box. The VISE overlay draw_text path renders
+-- nothing on this install, so it is not used.
+--
+-- Measured on build 1.0.2.1: vehicle health is normalised 0..1, and a setter only
+-- lands on the next tick. Reading back in the same tick returns the previous value,
+-- which is why every write below is followed by a deferred read.
 
-local VERSION = "0.5.0"
+local VERSION = "0.6.0"
 
 local DEFAULT_DENSITY = 0.0
 local DEFAULT_PED_DENSITY = 0.2
 local DEFAULT_LOCK = 1
+
+local READ_DELAY = 0.25
 
 local function log(msg: string)
     vise.log("[vehicle-access] " .. msg)
@@ -43,8 +51,6 @@ do
     end
 end
 
--- Two feedback channels, native first. Returns false if neither works, so the log can
--- say so instead of leaving the player wondering whether anything happened.
 local function notify(text: string): boolean
     if GameUI ~= nil and type(GameUI.hint) == "function" then
         local ok = pcall(GameUI.hint, "SURVIVAL", text)
@@ -90,6 +96,29 @@ local function call(name: string, sig: string, ...): (boolean, any)
     return pcall(vise.native.call, name, sig, ...)
 end
 
+-- Deferred work: setters land one tick later, so reads are queued instead of being
+-- taken immediately and reported as stale numbers.
+local clock = 0.0
+local pending_at: number? = nil
+local pending_fn: (() -> ())? = nil
+
+local function defer(delay: number, fn: () -> ())
+    pending_at = clock + delay
+    pending_fn = fn
+end
+
+local function run_pending()
+    if pending_at == nil or clock < pending_at then
+        return
+    end
+    local fn = pending_fn
+    pending_at = nil
+    pending_fn = nil
+    if fn ~= nil then
+        fn()
+    end
+end
+
 local function apply_density()
     call("VEHICLE::SET_RANDOM_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME", "f32->", density)
     call("VEHICLE::SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME", "f32->", density)
@@ -114,50 +143,48 @@ local function current_vehicle(): string?
     return veh
 end
 
+local function report(veh: string, prefix: string, suffix: string)
+    local ok_e, engine = call("VEHICLE::GET_VEHICLE_ENGINE_HEALTH", "h->f32", veh)
+    local ok_b, body = call("VEHICLE::GET_VEHICLE_BODY_HEALTH", "h->f32", veh)
+    local ok_p, parts = call("VEHICLE::GET_VEHICLE_NUM_OF_BROKEN_OFF_PARTS", "h->i32", veh)
+    local ok_t, any_tyre = call("VEHICLE::_IS_VEHICLE_ANY_TYRE_BURST", "h->b", veh)
+    if not (ok_e and ok_b and ok_p) then
+        notify(prefix .. ": condition read failed.")
+        return
+    end
+    local tyre = if ok_t and any_tyre == true then "a tyre is burst" else "tyres ok"
+    log(string.format("%s | engine %.2f | body %.2f | parts %d | %s", prefix, engine, body, parts, tyre))
+    notify(string.format("%s: engine %.0f%% | body %.0f%% | broken parts %d | %s%s",
+        prefix, engine * 100.0, body * 100.0, parts, tyre, suffix))
+end
+
 local function probe_and_unlock()
     local veh = current_vehicle()
     if veh == nil then
         notify("No vehicle: get inside a car, then press NUMPAD8 again.")
         return
     end
-
-    local ok_lock = call("VEHICLE::SET_VEHICLE_DOORS_LOCKED", "h,i32->", veh, lock_value)
-    local ok_hw = call("VEHICLE::SET_VEHICLE_NEEDS_TO_BE_HOTWIRED", "h,b->", veh, not hotwire_off)
-    local ok_e, engine = call("VEHICLE::GET_VEHICLE_ENGINE_HEALTH", "h->f32", veh)
-    local ok_b, body = call("VEHICLE::GET_VEHICLE_BODY_HEALTH", "h->f32", veh)
-    local ok_p, parts = call("VEHICLE::GET_VEHICLE_NUM_OF_BROKEN_OFF_PARTS", "h->i32", veh)
-
-    if not (ok_e and ok_b and ok_p) then
-        notify("Vehicle found, but the condition read failed.")
-        return
-    end
-
-    -- Health is normalised 0..1 in this build (a pristine car reads exactly 1.0), not 0..1000.
-    local text = string.format("Doors unlocked (lock %d) | engine %.1f%% | body %.1f%% | broken parts %d",
-        lock_value, engine * 100.0, body * 100.0, parts)
-    log(string.format("vehicle ok | lock(%d): %s | hotwire: %s | engine %.1f | body %.1f | parts %d",
-        lock_value, tostring(ok_lock), tostring(ok_hw), engine, body, parts))
-    notify(text)
+    call("VEHICLE::SET_VEHICLE_DOORS_LOCKED", "h,i32->", veh, lock_value)
+    call("VEHICLE::SET_VEHICLE_NEEDS_TO_BE_HOTWIRED", "h,b->", veh, not hotwire_off)
+    defer(READ_DELAY, function()
+        report(veh, "Unlocked", "")
+    end)
 end
 
--- A scrapped-car state: what a vehicle looks like after a hard crash, to prove the
--- maintenance loop before any parts economy is built on top of it.
+-- A scrapped car: engine and body damaged, one tyre flat. Not low enough to catch fire,
+-- because a burned wreck is not what the maintenance loop needs to demonstrate.
 local function damage_vehicle()
     local veh = current_vehicle()
     if veh == nil then
         notify("No vehicle: get inside a car first.")
         return
     end
-    call("VEHICLE::SET_VEHICLE_ENGINE_HEALTH", "h,f32->", veh, 0.25)
-    call("VEHICLE::SET_VEHICLE_BODY_HEALTH", "h,f32->", veh, 0.45)
+    call("VEHICLE::SET_VEHICLE_ENGINE_HEALTH", "h,f32->", veh, 0.45)
+    call("VEHICLE::SET_VEHICLE_BODY_HEALTH", "h,f32->", veh, 0.55)
     call("VEHICLE::SET_VEHICLE_TYRE_BURST", "h,i32,b,f32->", veh, 0, true, 1.0)
-    local ok, engine = call("VEHICLE::GET_VEHICLE_ENGINE_HEALTH", "h->f32", veh)
-    local ok_b, body = call("VEHICLE::GET_VEHICLE_BODY_HEALTH", "h->f32", veh)
-    if ok and ok_b then
-        log(string.format("damaged: engine %.2f | body %.2f", engine, body))
-        notify(string.format("Damaged: engine %.0f%% | body %.0f%% | one tyre burst. NUMPAD6 to repair.",
-            engine * 100.0, body * 100.0))
-    end
+    defer(READ_DELAY, function()
+        report(veh, "Damaged", " - NUMPAD6 to repair")
+    end)
 end
 
 local function repair_vehicle()
@@ -166,16 +193,16 @@ local function repair_vehicle()
         notify("No vehicle: get inside a car first.")
         return
     end
-    -- Individual setters, not SET_VEHICLE_FIXED: a real repair will be per part, and this
-    -- path keeps the same shape the parts system will use.
+    -- Per-part setters rather than SET_VEHICLE_FIXED: the parts economy will repair one
+    -- part at a time, and this keeps the same shape.
     call("VEHICLE::SET_VEHICLE_ENGINE_HEALTH", "h,f32->", veh, 1.0)
     call("VEHICLE::SET_VEHICLE_BODY_HEALTH", "h,f32->", veh, 1.0)
-    local ok, engine = call("VEHICLE::GET_VEHICLE_ENGINE_HEALTH", "h->f32", veh)
-    local ok_b, body = call("VEHICLE::GET_VEHICLE_BODY_HEALTH", "h->f32", veh)
-    if ok and ok_b then
-        log(string.format("repaired: engine %.2f | body %.2f", engine, body))
-        notify(string.format("Repaired: engine %.0f%% | body %.0f%%", engine * 100.0, body * 100.0))
+    for i = 0, 3 do
+        call("VEHICLE::SET_VEHICLE_TYRE_FIXED", "h,i32->", veh, i)
     end
+    defer(READ_DELAY, function()
+        report(veh, "Repaired", "")
+    end)
 end
 
 if not vise.native.available() then
@@ -183,7 +210,9 @@ if not vise.native.available() then
     return
 end
 
-vise.on_tick(function(_dt: number)
+vise.on_tick(function(dt: number)
+    clock += dt
+
     if GameUI ~= nil and type(GameUI.update) == "function" then
         pcall(GameUI.update)
     end
@@ -207,6 +236,8 @@ vise.on_tick(function(_dt: number)
     if enabled then
         apply_density()
     end
+
+    run_pending()
 end)
 
 log("ready v" .. VERSION .. " | density " .. tostring(density) .. " | enabled " .. tostring(enabled))
