@@ -23,6 +23,7 @@ against an independent NativeDB for the same executable.
 | `data/xcheck-scripthook-1794606036.json` | independent NativeDB (ScriptHook VI, CC BY 4.0), same build |
 | `schema/catalog.schema.json` | JSON Schema for the catalog |
 | `docs/` | static browsable site (search, namespace filter, signature view) |
+| `probes/` | 110 unvalidated natives plus a crash-attributing probe script |
 | `tools/build.py` | validates the data, joins every source by hash, generates `docs/data.js` |
 | `tools/validate.py` | checks invariants, provenance and that nothing was invented |
 
