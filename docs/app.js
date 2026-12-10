@@ -23,7 +23,7 @@
 
   document.getElementById("build").textContent = "build " + (DATA.build || "?");
   document.getElementById("counts").textContent =
-    items.length.toLocaleString("pt-BR") + " natives - " +
+    items.length.toLocaleString("en-US") + " natives - " +
     Object.keys(nsCount).length + " namespaces";
 
   var current = -1;
@@ -49,8 +49,8 @@
       if (term && t.fn.toLowerCase().indexOf(term) < 0 && t.hash.toLowerCase().indexOf(term) < 0) continue;
       total++;
     }
-    hint.textContent = total + (total === 1 ? " resultado" : " resultados") +
-      (total > LIMIT ? " (mostrando " + LIMIT + ")" : "");
+    hint.textContent = total + (total === 1 ? " result" : " results") +
+      (total > LIMIT ? " (showing " + LIMIT + ")" : "");
     var frag = document.createDocumentFragment();
     out.forEach(function (it) {
       var li = document.createElement("li");
@@ -65,7 +65,7 @@
   function show(fn) {
     var it = null;
     for (var i = 0; i < items.length; i++) if (items[i].fn === fn) { it = items[i]; break; }
-    if (!it) { detail.innerHTML = "<div class=empty><h2>Não encontrada</h2></div>"; return; }
+    if (!it) { detail.innerHTML = "<div class=empty><h2>Not found</h2></div>"; return; }
     var rows = [".list li"];
     var lis = list.children;
     for (var k = 0; k < lis.length; k++) lis[k].classList.toggle("on", lis[k].dataset.fn === fn);
@@ -75,12 +75,12 @@
       "<dl>" +
       "<dt>Native</dt><dd>" + esc(it.fn) + "</dd>" +
       "<dt>Hash (64-bit)</dt><dd>" + esc(it.hash) + "</dd>" +
-      "<dt>RVA do handler</dt><dd>" + esc(it.rva) + "</dd>" +
-      "<dt>Parâmetros</dt><dd>não documentados</dd>" +
+      "<dt>Handler RVA</dt><dd>" + esc(it.rva) + "</dd>" +
+      "<dt>Parameters</dt><dd>not documented</dd>" +
       "</dl>" +
-      "<div class=note><strong>Sem assinatura.</strong> Quantidade e tipos de argumento " +
-      "não foram verificados para esta função. Valide em jogo antes de confiar na chamada.</div>" +
-      "<h3 style=\"font-size:14px;margin:22px 0 8px\">Chamada em Luau (runtime VISE)</h3>" +
+      "<div class=note><strong>No signature.</strong> Argument count and types " +
+      "have not been verified for this function. Validate in game before trusting the call.</div>" +
+      "<h3 style=\"font-size:14px;margin:22px 0 8px\">Luau call (VISE runtime)</h3>" +
       "<pre>" + esc("local r = " + it.ns + "." + it.fn.split("::")[1] + "(...)") + "</pre>";
     location.hash = encodeURIComponent(fn);
     current = fn;
