@@ -72,7 +72,7 @@ def main():
     ns = {n["name"].split("::")[0] for n in natives}
     print("build " + doc["build"] + " | " + str(len(natives)) + " natives | " + str(len(ns)) + " namespaces")
     print("data sha256: " + hashlib.sha256(raw).hexdigest().upper())
-    print("gerado: site/data.js (" + str(round(OUT.stat().st_size / 1024, 1)) + " KB)")
+    print("gerado: docs/data.js (" + str(round(OUT.stat().st_size / 1024, 1)) + " KB)")
 
 
 if __name__ == "__main__":
