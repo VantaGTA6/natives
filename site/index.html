@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanta Natives - GTA VI 1.0.2.1</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <strong>Vanta Natives</strong>
+    <span class="build" id="build">GTA VI</span>
+  </div>
+  <div class="counts" id="counts"></div>
+</header>
+
+<main>
+  <section class="panel list-panel">
+    <div class="controls">
+      <input id="q" type="search" placeholder="Buscar native (nome ou hash)…" autocomplete="off" autofocus>
+      <select id="ns"><option value="">Todos os namespaces</option></select>
+    </div>
+    <div class="hint" id="hint"></div>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <section class="panel detail-panel" id="detail">
+    <div class="empty">
+      <h2>Selecione uma native</h2>
+      <p>Funções com nome canônico, hash 64-bit e RVA do handler.</p>
+      <p class="warn">Assinaturas de parâmetros ainda não existem para este build.</p>
+      <p class="warn">O catálogo não inventa tipos: parâmetros aparecem como não documentados.</p>
+    </div>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
