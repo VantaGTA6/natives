@@ -5,13 +5,14 @@
 --   2. Vehicle access: depends on PED::GET_VEHICLE_PED_IS_USING, which has no
 --      signature in any source. It is probed, never assumed, and the result is logged.
 --
--- Hotkeys are chords on purpose: bare F7/F8 are handled by the game itself
--- (time of day, camera), so the script must not compete with them.
+-- Hotkeys are keypad keys on purpose. F7/F8 are bound by the game (time of day,
+-- camera) and VISE cannot swallow the key, only observe it, so a chord still
+-- reaches the game. Numpad keys are free in this build.
 --
--- Ctrl+F7  toggle the density system
--- Ctrl+F8  probe the current vehicle, unlock it, log its condition
+-- NUMPAD7  toggle the density system
+-- NUMPAD8  probe the current vehicle, unlock it, log its condition
 
-local VERSION = "0.2.0"
+local VERSION = "0.3.0"
 
 local DEFAULT_DENSITY = 0.0
 local DEFAULT_PED_DENSITY = 0.2
@@ -60,14 +61,15 @@ local function bind(key: string, mods: { [string]: boolean })
     end
 end
 
-local key_toggle = bind("F7", { ctrl = true })
-local key_probe = bind("F8", { ctrl = true })
+local key_toggle = bind("NUMPAD7", {})
+local key_probe = bind("NUMPAD8", {})
 
 if MenuBridge == nil then
-    log("menu_bridge not found: keys fall back to bare F7/F8, which the game also uses")
+    log("menu_bridge not found: falling back to bare NUMPAD7/NUMPAD8")
 end
 
 local status = "starting"
+local draw_failed = false
 
 local function call(name: string, sig: string, ...): (boolean, any)
     return pcall(vise.native.call, name, sig, ...)
@@ -123,7 +125,14 @@ end
 vise.ui.on_hud(function()
     local text = string.format("vehicle-access %s | %s | density %.1f | lock %d",
         VERSION, (if enabled then "ON" else "OFF"), density, lock_value)
-    pcall(vise.ui.draw_text, 24, 24, text, 1, 1, 1, 0.9)
+    local ok, err = pcall(vise.ui.draw_text, 24, 24, text, 1, 1, 1, 0.9)
+    if not ok then
+        -- Report once, not every frame: a silent HUD failure is worse than no HUD.
+        if not draw_failed then
+            draw_failed = true
+            log("draw_text failed: " .. tostring(err))
+        end
+    end
     if status ~= "starting" and status ~= "" then
         pcall(vise.ui.draw_text, 24, 48, status, 1, 0.85, 0.3, 0.9)
     end
@@ -149,5 +158,5 @@ vise.on_tick(function(_dt: number)
     end
 end)
 
-log("ready v" .. VERSION .. ": density " .. tostring(density) .. " (Ctrl+F7), vehicle probe (Ctrl+F8)")
-status = "loaded, press Ctrl+F8 in a car"
+log("ready v" .. VERSION .. ": density " .. tostring(density) .. " (NUMPAD7), vehicle probe (NUMPAD8)")
+status = "loaded, press NUMPAD8 in a car"
