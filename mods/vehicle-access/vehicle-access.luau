@@ -12,7 +12,7 @@
 -- lands on the next tick. Reading back in the same tick returns the previous value,
 -- which is why every write below is followed by a deferred read.
 
-local VERSION = "0.9.0"
+local VERSION = "0.10.0"
 
 local DEFAULT_DENSITY = 0.0
 local DEFAULT_PED_DENSITY = 0.2
@@ -33,9 +33,11 @@ local density = read_number("density", DEFAULT_DENSITY)
 local ped_density = read_number("ped_density", DEFAULT_PED_DENSITY)
 local lock_value = read_number("lock", DEFAULT_LOCK)
 
-local hotwire_off = vise.storage.get("hotwire_off")
-if type(hotwire_off) ~= "boolean" then
-    hotwire_off = false
+-- true = the car must be hotwired before it starts. The mod wants the opposite: every car
+-- is ready to drive. Kept configurable for anyone testing the original behaviour.
+local needs_hotwire = vise.storage.get("needs_hotwire")
+if type(needs_hotwire) ~= "boolean" then
+    needs_hotwire = false
 end
 
 local enabled = vise.storage.get("enabled")
@@ -161,7 +163,7 @@ local function probe_and_unlock()
         return
     end
     call("VEHICLE::SET_VEHICLE_DOORS_LOCKED", "h,i32->", veh, lock_value)
-    call("VEHICLE::SET_VEHICLE_NEEDS_TO_BE_HOTWIRED", "h,b->", veh, not hotwire_off)
+    call("VEHICLE::SET_VEHICLE_NEEDS_TO_BE_HOTWIRED", "h,b->", veh, needs_hotwire)
     defer(READ_DELAY, function()
         report(veh, "Unlocked", "")
     end)
