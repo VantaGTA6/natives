@@ -19,8 +19,8 @@ jobs:
         run: python -I tools/validate.py
       - name: no drift
         run: |
-          if [ -n "$(git status --porcelain site/data.js)" ]; then
-            echo 'site/data.js desatualizado: rode tools/build.py';
-            git --no-pager diff --stat site/data.js;
+          if [ -n "$(git status --porcelain docs/data.js)" ]; then
+            echo 'docs/data.js desatualizado: rode tools/build.py';
+            git --no-pager diff --stat docs/data.js;
             exit 1;
           fi

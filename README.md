@@ -15,8 +15,8 @@ Catálogo de natives do GTA VI (build Xbox Series `1.0.2.1`) para escrita de mod
 |---|---|
 | `data/vise-1.0.2.1.json` | dados vendorizados do VISE (MIT), verbatim |
 | `schema/catalog.schema.json` | JSON Schema do catálogo |
-| `site/` | site estático navegável (busca, filtro por namespace) |
-| `tools/build.py` | valida os dados e gera `site/data.json` |
+| `docs/` | site estático navegável (busca, filtro por namespace) |
+| `tools/build.py` | valida os dados e gera `docs/data.json` |
 | `tools/validate.py` | checa invariantes e a procedência |
 
 ## Uso
@@ -26,7 +26,7 @@ python -I tools/build.py       # valida e regenera site/data.json
 python -I tools/validate.py    # confere invariantes
 ```
 
-Abra `site/index.html` no navegador. Não precisa de servidor.
+Abra `docs/index.html` no navegador. Não precisa de servidor.
 
 ## Como chamar uma native
 

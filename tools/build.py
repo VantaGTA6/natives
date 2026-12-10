@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "vise-1.0.2.1.json"
-OUT = ROOT / "site" / "data.js"
+OUT = ROOT / "docs" / "data.js"
 
 NAME_RE = re.compile(r"^[A-Z][A-Z0-9_]*::[A-Z0-9_]+$")
 HASH_RE = re.compile(r"^0x[0-9A-F]{16}$")
