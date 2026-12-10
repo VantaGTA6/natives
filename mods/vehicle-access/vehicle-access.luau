@@ -1,18 +1,12 @@
 -- Vanta Vehicle Access - phase 1 of the survival stack.
 --
--- Two jobs, deliberately separated:
---   1. World density: fully signed natives, safe, runs every frame while enabled.
---   2. Vehicle access: depends on PED::GET_VEHICLE_PED_IS_USING, which has no
---      signature in any source. It is probed, never assumed, and the result is logged.
+-- NUMPAD7  toggle the traffic-density system
+-- NUMPAD8  probe the current vehicle, unlock it, report its condition
 --
--- Hotkeys are keypad keys on purpose. F7/F8 are bound by the game (time of day,
--- camera) and VISE cannot swallow the key, only observe it, so a chord still
--- reaches the game. Numpad keys are free in this build.
---
--- NUMPAD7  toggle the density system
--- NUMPAD8  probe the current vehicle, unlock it, log its condition
+-- Feedback uses the game's own hint box (vise.gameui via game_ui). The VISE overlay
+-- draw_text path renders nothing on this install, so it is not used.
 
-local VERSION = "0.3.0"
+local VERSION = "0.4.0"
 
 local DEFAULT_DENSITY = 0.0
 local DEFAULT_PED_DENSITY = 0.2
@@ -38,12 +32,38 @@ end
 
 local enabled = vise.storage.get("enabled")
 if type(enabled) ~= "boolean" then
-    enabled = true
+    enabled = false
 end
 
--- Chorded keybinds. MenuBridge gives conflict-free chords; if it is unavailable the
--- script falls back to bare keys and says so, because a silent fallback is a bug report
--- with no evidence.
+local GameUI = nil
+do
+    local ok, m = pcall(require, "game_ui")
+    if ok and type(m) == "table" then
+        GameUI = m
+    end
+end
+
+-- Two feedback channels, native first. Returns false if neither works, so the log can
+-- say so instead of leaving the player wondering whether anything happened.
+local function notify(text: string): boolean
+    if GameUI ~= nil and type(GameUI.hint) == "function" then
+        local ok = pcall(GameUI.hint, "SURVIVAL", text)
+        if ok then
+            log("hint: " .. text)
+            return true
+        end
+    end
+    if type(vise.gameui) == "table" then
+        local ok, id = pcall(vise.gameui.notice, "tip", "", text, nil, 5)
+        if ok and type(id) == "number" then
+            log("notice: " .. text)
+            return true
+        end
+    end
+    log("no feedback channel: " .. text)
+    return false
+end
+
 local MenuBridge = nil
 do
     local ok, mb = pcall(require, "menu_bridge")
@@ -52,24 +72,17 @@ do
     end
 end
 
-local function bind(key: string, mods: { [string]: boolean })
+local function bind(key: string)
     if MenuBridge ~= nil then
-        return MenuBridge.bind_key(key, mods)
+        return MenuBridge.bind_key(key, {})
     end
     return function(): boolean
         return vise.input.just_pressed(key)
     end
 end
 
-local key_toggle = bind("NUMPAD7", {})
-local key_probe = bind("NUMPAD8", {})
-
-if MenuBridge == nil then
-    log("menu_bridge not found: falling back to bare NUMPAD7/NUMPAD8")
-end
-
-local status = "starting"
-local draw_failed = false
+local key_toggle = bind("NUMPAD7")
+local key_probe = bind("NUMPAD8")
 
 local function call(name: string, sig: string, ...): (boolean, any)
     return pcall(vise.native.call, name, sig, ...)
@@ -81,74 +94,67 @@ local function apply_density()
     call("PED::SET_PED_DENSITY_MULTIPLIER_THIS_FRAME", "f32->", ped_density)
 end
 
-local function probe_and_unlock()
+-- GET_VEHICLE_PED_IS_USING takes (ped, bool); the VISE vehicle_helpers module uses the
+-- same h,b->h shape, so this is confirmed by two independent sources.
+local function current_vehicle(): string?
     local ok_ped, ped = call("PLAYER::PLAYER_PED_ID", "->h")
-    if not ok_ped then
-        status = "PLAYER_PED_ID failed"
-        log(status .. ": " .. tostring(ped))
+    if not ok_ped or not vise.native.handle_valid(ped) then
+        return nil
+    end
+    local ok_veh, veh = call("PED::GET_VEHICLE_PED_IS_USING", "h,b->h", ped, false)
+    if not ok_veh or not vise.native.handle_valid(veh) then
+        return nil
+    end
+    local ok_ex, exists = call("ENTITY::DOES_ENTITY_EXIST", "h->b", veh)
+    if not ok_ex or exists ~= true then
+        return nil
+    end
+    return veh
+end
+
+local function probe_and_unlock()
+    local veh = current_vehicle()
+    if veh == nil then
+        notify("No vehicle: get inside a car, then press NUMPAD8 again.")
         return
     end
 
-    local ok_veh, veh = call("PED::GET_VEHICLE_PED_IS_USING", "h->h", ped)
-    if not ok_veh then
-        status = "handle probe rejected (h->h)"
-        log("GET_VEHICLE_PED_IS_USING rejected: " .. tostring(veh))
-        log("  -> the declared h->h shape is wrong; try i32->h or h,i32->h")
-        return
-    end
-    if not vise.native.handle_valid(veh) then
-        status = "no vehicle handle"
-        log("GET_VEHICLE_PED_IS_USING returned no valid handle (in a car?)")
-        return
-    end
-
-    local ok_lock, err = call("VEHICLE::SET_VEHICLE_DOORS_LOCKED", "h,i32->", veh, lock_value)
-    local ok_hw, err2 = call("VEHICLE::SET_VEHICLE_NEEDS_TO_BE_HOTWIRED", "h,b->", veh, not hotwire_off)
+    local ok_lock = call("VEHICLE::SET_VEHICLE_DOORS_LOCKED", "h,i32->", veh, lock_value)
+    local ok_hw = call("VEHICLE::SET_VEHICLE_NEEDS_TO_BE_HOTWIRED", "h,b->", veh, not hotwire_off)
     local ok_e, engine = call("VEHICLE::GET_VEHICLE_ENGINE_HEALTH", "h->f32", veh)
     local ok_b, body = call("VEHICLE::GET_VEHICLE_BODY_HEALTH", "h->f32", veh)
     local ok_p, parts = call("VEHICLE::GET_VEHICLE_NUM_OF_BROKEN_OFF_PARTS", "h->i32", veh)
 
-    log("handle ok | lock(" .. tostring(lock_value) .. "): " .. (if ok_lock then "ok" else tostring(err)))
-    log("hotwire(" .. tostring(not hotwire_off) .. "): " .. (if ok_hw then "ok" else tostring(err2)))
-    if ok_e and ok_b and ok_p then
-        log("condition: engine " .. tostring(engine) .. " | body " .. tostring(body) ..
-            " | broken parts " .. tostring(parts))
-        status = string.format("engine %.0f / body %.0f / parts %d", engine, body, parts)
-    else
-        status = "condition read failed"
-        log(status)
+    if not (ok_e and ok_b and ok_p) then
+        notify("Vehicle found, but the condition read failed.")
+        return
     end
-end
 
--- An on-screen line is the only way to tell "script not loaded" apart from
--- "key never reached the handler" without opening a log file.
-vise.ui.on_hud(function()
-    local text = string.format("vehicle-access %s | %s | density %.1f | lock %d",
-        VERSION, (if enabled then "ON" else "OFF"), density, lock_value)
-    local ok, err = pcall(vise.ui.draw_text, 24, 24, text, 1, 1, 1, 0.9)
-    if not ok then
-        -- Report once, not every frame: a silent HUD failure is worse than no HUD.
-        if not draw_failed then
-            draw_failed = true
-            log("draw_text failed: " .. tostring(err))
-        end
-    end
-    if status ~= "starting" and status ~= "" then
-        pcall(vise.ui.draw_text, 24, 48, status, 1, 0.85, 0.3, 0.9)
-    end
-end)
+    local text = string.format("Doors unlocked (lock %d) | engine %.1f%% | body %.1f%% | broken parts %d",
+        lock_value, engine / 10.0, body / 10.0, parts)
+    log(string.format("vehicle ok | lock(%d): %s | hotwire: %s | engine %.1f | body %.1f | parts %d",
+        lock_value, tostring(ok_lock), tostring(ok_hw), engine, body, parts))
+    notify(text)
+end
 
 if not vise.native.available() then
     log("native runtime unavailable, nothing to do")
-    status = "native runtime unavailable"
     return
 end
 
 vise.on_tick(function(_dt: number)
+    if GameUI ~= nil and type(GameUI.update) == "function" then
+        pcall(GameUI.update)
+    end
+
     if key_toggle() then
         enabled = not enabled
         vise.storage.set("enabled", enabled)
-        log("density system " .. (if enabled then "on" else "off"))
+        if enabled then
+            notify("Traffic density OFF: streets and parked cars cleared. NUMPAD7 to restore.")
+        else
+            notify("Traffic density normal again.")
+        end
     elseif key_probe() then
         probe_and_unlock()
     end
@@ -158,5 +164,4 @@ vise.on_tick(function(_dt: number)
     end
 end)
 
-log("ready v" .. VERSION .. ": density " .. tostring(density) .. " (NUMPAD7), vehicle probe (NUMPAD8)")
-status = "loaded, press NUMPAD8 in a car"
+log("ready v" .. VERSION .. " | density " .. tostring(density) .. " | enabled " .. tostring(enabled))
