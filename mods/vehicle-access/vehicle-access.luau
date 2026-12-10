@@ -12,7 +12,7 @@
 -- lands on the next tick. Reading back in the same tick returns the previous value,
 -- which is why every write below is followed by a deferred read.
 
-local VERSION = "0.8.0"
+local VERSION = "0.9.0"
 
 local DEFAULT_DENSITY = 0.0
 local DEFAULT_PED_DENSITY = 0.2
@@ -175,10 +175,12 @@ local function damage_vehicle()
         notify("No vehicle: get inside a car first.")
         return
     end
-    -- The getter is normalised 0..1 but the setter takes the old 0..1000 scale: passing
-    -- 0.6 there means 0.06%, which killed the engine and set the car on fire.
-    call("VEHICLE::SET_VEHICLE_ENGINE_HEALTH", "h,f32->", veh, 600.0)
-    call("VEHICLE::SET_VEHICLE_BODY_HEALTH", "h,f32->", veh, 600.0)
+    -- Both units are normalised 0..1: passing 600 clamps to 1.0 (measured: no damage at
+    -- all). But 0.6 is already fatal in this build - the engine dies, then burns. So a
+    -- wounded-but-drivable car lives at 0.9, and the wreck threshold is far higher than
+    -- in GTA V, where 0.6 was perfectly healthy.
+    call("VEHICLE::SET_VEHICLE_ENGINE_HEALTH", "h,f32->", veh, 0.9)
+    call("VEHICLE::SET_VEHICLE_BODY_HEALTH", "h,f32->", veh, 0.85)
     call("VEHICLE::SET_VEHICLE_TYRE_BURST", "h,i32,b,f32->", veh, 0, true, 1.0)
     defer(READ_DELAY, function()
         report(veh, "Damaged", " - NUMPAD6 to repair")
@@ -193,8 +195,8 @@ local function repair_vehicle()
     end
     -- Per-part setters rather than SET_VEHICLE_FIXED: the parts economy will repair one
     -- part at a time, and this keeps the same shape.
-    call("VEHICLE::SET_VEHICLE_ENGINE_HEALTH", "h,f32->", veh, 1000.0)
-    call("VEHICLE::SET_VEHICLE_BODY_HEALTH", "h,f32->", veh, 1000.0)
+    call("VEHICLE::SET_VEHICLE_ENGINE_HEALTH", "h,f32->", veh, 1.0)
+    call("VEHICLE::SET_VEHICLE_BODY_HEALTH", "h,f32->", veh, 1.0)
     for i = 0, 3 do
         call("VEHICLE::SET_VEHICLE_TYRE_FIXED", "h,i32->", veh, i)
     end
