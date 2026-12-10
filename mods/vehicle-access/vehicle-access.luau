@@ -12,7 +12,7 @@
 -- lands on the next tick. Reading back in the same tick returns the previous value,
 -- which is why every write below is followed by a deferred read.
 
-local VERSION = "0.6.0"
+local VERSION = "0.7.0"
 
 local DEFAULT_DENSITY = 0.0
 local DEFAULT_PED_DENSITY = 0.2
@@ -51,16 +51,12 @@ do
     end
 end
 
+-- A HUD notice, not GameUI.hint. The hint surface draws its own W/S/E/D navigation
+-- footer and swallows the keyboard, which broke steering while driving. A notice
+-- is a passive toast: it appears, expires, and never takes input.
 local function notify(text: string): boolean
-    if GameUI ~= nil and type(GameUI.hint) == "function" then
-        local ok = pcall(GameUI.hint, "SURVIVAL", text)
-        if ok then
-            log("hint: " .. text)
-            return true
-        end
-    end
     if type(vise.gameui) == "table" then
-        local ok, id = pcall(vise.gameui.notice, "tip", "", text, nil, 5)
+        local ok, id = pcall(vise.gameui.notice, "tip", "", text, nil, 6)
         if ok and type(id) == "number" then
             log("notice: " .. text)
             return true
@@ -179,8 +175,8 @@ local function damage_vehicle()
         notify("No vehicle: get inside a car first.")
         return
     end
-    call("VEHICLE::SET_VEHICLE_ENGINE_HEALTH", "h,f32->", veh, 0.45)
-    call("VEHICLE::SET_VEHICLE_BODY_HEALTH", "h,f32->", veh, 0.55)
+    call("VEHICLE::SET_VEHICLE_ENGINE_HEALTH", "h,f32->", veh, 0.6)
+    call("VEHICLE::SET_VEHICLE_BODY_HEALTH", "h,f32->", veh, 0.6)
     call("VEHICLE::SET_VEHICLE_TYRE_BURST", "h,i32,b,f32->", veh, 0, true, 1.0)
     defer(READ_DELAY, function()
         report(veh, "Damaged", " - NUMPAD6 to repair")
@@ -200,6 +196,10 @@ local function repair_vehicle()
     for i = 0, 3 do
         call("VEHICLE::SET_VEHICLE_TYRE_FIXED", "h,i32->", veh, i)
     end
+    -- Broken-off parts have no dedicated reset native: SET_VEHICLE_FIXED is the only
+    -- path that reattaches them. Numeric health is still set per part above, so a
+    -- real parts system can repair one piece without calling this.
+    call("VEHICLE::SET_VEHICLE_FIXED", "h->", veh)
     defer(READ_DELAY, function()
         report(veh, "Repaired", "")
     end)
@@ -212,10 +212,6 @@ end
 
 vise.on_tick(function(dt: number)
     clock += dt
-
-    if GameUI ~= nil and type(GameUI.update) == "function" then
-        pcall(GameUI.update)
-    end
 
     if key_toggle() then
         enabled = not enabled
