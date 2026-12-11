@@ -5,9 +5,15 @@ Phase 1 of the survival stack: empty the streets, then make every car enterable 
 | Key | Action |
 |---|---|
 | NUMPAD7 | toggle the traffic-density system (streets and parked cars) |
-| NUMPAD8 | unlock the car you are in and report its condition |
-| NUMPAD9 | damage it on purpose: engine, body, one burst tyre |
+| NUMPAD8 | unlock the car you are in, or the nearest one if you are on foot, and report its condition |
+| NUMPAD9 | damage that car on purpose: engine, body, one burst tyre |
 | NUMPAD6 | repair it |
+| NUMPAD4 | unlock every car on the block |
+
+The target is resolved the same way for every key: the car the player is sitting in wins,
+otherwise `VEHICLE::GET_CLOSEST_VEHICLE` answers for a 10 m radius around the player. Being on
+foot is the normal case for wanting a car, so requiring the player to already be inside one was
+a pointless restriction.
 
 Feedback is a `vise.gameui.notice` toast. The VISE overlay `draw_text` path renders nothing on
 this install, and `GameUI.hint` draws its own W/S/E/D navigation footer that captures the
@@ -73,10 +79,18 @@ starts and then does not move. Pass `false` for "get in and drive".
   is unverified.
 - Whether the density multipliers also need `VEHICLE::_SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_CAP`
   to reach exactly zero, or whether the multiplier alone is enough.
+- `GET_CLOSEST_VEHICLE`'s last argument is a filter flag word. `70` ("all vehicle classes" in
+  GTA V) is tried first and `0` is tried as a fallback; whichever one answers is stored in
+  `search_flags` so the probe is paid once. Neither value is confirmed by a signature.
 
-## Next: unlock the world, not the car
+## Block sweep
 
-Unlocking every car needs enumeration instead of the driven vehicle. `VEHICLE::GET_CLOSEST_VEHICLE`
-is signed (`v3,f32,u64,i32->h`) and can be swept in a radius around the player, one call per
-step. That is the step that turns "unlock my car" into "every car on the block is accessible",
-and it is what the parts economy will assume.
+`VEHICLE::GET_CLOSEST_VEHICLE` (`v3,f32,u64,i32->h`) has no "skip this handle" argument: it always
+returns the single closest vehicle, so asking it repeatedly from the same point returns the same
+car forever. The sweep therefore queries a grid of points around the player (3x3 at 18 m spacing,
+each with a 22 m radius) and de-duplicates by handle. Nine calls cover roughly a 90 m square.
+
+The next gap is not unlocking, it is **knowing what you unlocked**: there is no cheap
+`get model name` path in the catalog, so the toast counts cars instead of naming them. Vehicle
+condition per car - and therefore a real parts economy - needs the handle *and* the model, which
+is the next thing to sign.

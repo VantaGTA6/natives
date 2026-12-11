@@ -1,24 +1,38 @@
 -- Vanta Vehicle Access - phase 1 of the survival stack.
 --
 -- NUMPAD7  toggle the traffic-density system
--- NUMPAD8  unlock the current vehicle and report its condition
--- NUMPAD9  damage it (engine, body, one tyre) to test the maintenance loop
+-- NUMPAD8  unlock the car you are in, or the nearest one if you are on foot
+-- NUMPAD9  damage that car (engine, body, one tyre) to test the maintenance loop
 -- NUMPAD6  repair it
+-- NUMPAD4  unlock every car on the block
 --
--- Feedback uses the game's own hint box. The VISE overlay draw_text path renders
+-- Feedback is a game notice toast. The VISE overlay draw_text path renders
 -- nothing on this install, so it is not used.
 --
 -- Measured on build 1.0.2.1: vehicle health is normalised 0..1, and a setter only
 -- lands on the next tick. Reading back in the same tick returns the previous value,
 -- which is why every write below is followed by a deferred read.
 
-local VERSION = "0.10.0"
+local VERSION = "0.11.0"
 
 local DEFAULT_DENSITY = 0.0
 local DEFAULT_PED_DENSITY = 0.2
 local DEFAULT_LOCK = 1
 
 local READ_DELAY = 0.25
+
+-- How far away a car still counts as "the one I am standing next to".
+local SEARCH_RADIUS = 10.0
+-- The block sweep: a grid of query points around the player, each covering
+-- SWEEP_STEP metres. 3x3 points covers roughly a 90 m square for 9 native calls.
+local SWEEP_RADIUS = 36.0
+local SWEEP_STEP = 18.0
+
+-- GET_CLOSEST_VEHICLE's last argument is a filter flag word. 70 means "every
+-- vehicle class" in GTA V and is the value used here, but this build may read
+-- it differently, so 0 ("no filter") is tried as a fallback and whichever one
+-- answered is remembered.
+local FLAG_CANDIDATES = { 70, 0 }
 
 local function log(msg: string)
     vise.log("[vehicle-access] " .. msg)
@@ -32,6 +46,7 @@ end
 local density = read_number("density", DEFAULT_DENSITY)
 local ped_density = read_number("ped_density", DEFAULT_PED_DENSITY)
 local lock_value = read_number("lock", DEFAULT_LOCK)
+local search_flags = read_number("search_flags", FLAG_CANDIDATES[1])
 
 -- true = the car must be hotwired before it starts. The mod wants the opposite: every car
 -- is ready to drive. Kept configurable for anyone testing the original behaviour.
@@ -89,6 +104,7 @@ local key_toggle = bind("NUMPAD7")
 local key_probe = bind("NUMPAD8")
 local key_damage = bind("NUMPAD9")
 local key_repair = bind("NUMPAD6")
+local key_sweep = bind("NUMPAD4")
 
 local function call(name: string, sig: string, ...): (boolean, any)
     return pcall(vise.native.call, name, sig, ...)
@@ -123,15 +139,30 @@ local function apply_density()
     call("PED::SET_PED_DENSITY_MULTIPLIER_THIS_FRAME", "f32->", ped_density)
 end
 
--- GET_VEHICLE_PED_IS_USING takes (ped, bool); the VISE vehicle_helpers module uses the
--- same h,b->h shape, so this is confirmed by two independent sources.
-local function current_vehicle(): string?
+local function player_ped(): (string?, number, number, number)
     local ok_ped, ped = call("PLAYER::PLAYER_PED_ID", "->h")
     if not ok_ped or not vise.native.handle_valid(ped) then
-        return nil
+        return nil, 0.0, 0.0, 0.0
     end
+    -- GET_ENTITY_COORDS is used by super_powers.luau on this same build with this
+    -- exact shape, including the bool, so h,b->v3 is already proven here.
+    local ok_pos, x, y, z = call("ENTITY::GET_ENTITY_COORDS", "h,b->v3", ped, true)
+    if not ok_pos or type(x) ~= "number" or type(y) ~= "number" or type(z) ~= "number" then
+        return ped, 0.0, 0.0, 0.0
+    end
+    return ped, x, y, z
+end
+
+local function valid_handle(h: any): boolean
+    return type(h) == "string" and vise.native.handle_valid(h)
+end
+
+-- GET_VEHICLE_PED_IS_USING takes (ped, bool); the VISE vehicle_helpers module uses the
+-- same h,b->h shape, so this is confirmed by two independent sources. It only answers
+-- while the player is inside a car.
+local function vehicle_ped_is_using(ped: string): string?
     local ok_veh, veh = call("PED::GET_VEHICLE_PED_IS_USING", "h,b->h", ped, false)
-    if not ok_veh or not vise.native.handle_valid(veh) then
+    if not ok_veh or not valid_handle(veh) then
         return nil
     end
     local ok_ex, exists = call("ENTITY::DOES_ENTITY_EXIST", "h->b", veh)
@@ -139,6 +170,48 @@ local function current_vehicle(): string?
         return nil
     end
     return veh
+end
+
+local function closest_vehicle_at(x: number, y: number, z: number, radius: number): string?
+    local flags = search_flags
+    local ok, veh = call("VEHICLE::GET_CLOSEST_VEHICLE", "v3,f32,u64,i32->h", x, y, z, radius, 0, flags)
+    if (not ok or not valid_handle(veh)) then
+        for _, alt in FLAG_CANDIDATES do
+            if alt ~= flags then
+                local ok_alt, veh_alt = call(
+                    "VEHICLE::GET_CLOSEST_VEHICLE", "v3,f32,u64,i32->h", x, y, z, radius, 0, alt
+                )
+                if ok_alt and valid_handle(veh_alt) then
+                    if alt ~= search_flags then
+                        search_flags = alt
+                        vise.storage.set("search_flags", alt)
+                        log("closest-vehicle filter flag: " .. tostring(alt) .. " answered")
+                    end
+                    return veh_alt
+                end
+            end
+        end
+        return nil
+    end
+    return veh
+end
+
+-- The car the player is in wins; otherwise the closest one on the street. This is the
+-- whole point of the rewrite: being on foot is the normal case when you want a car.
+local function target_vehicle(): (string?, string)
+    local ped, x, y, z = player_ped()
+    if ped == nil then
+        return nil, "No player ped yet."
+    end
+    local inside = vehicle_ped_is_using(ped)
+    if inside ~= nil then
+        return inside, "your car"
+    end
+    local near = closest_vehicle_at(x, y, z, SEARCH_RADIUS)
+    if near ~= nil then
+        return near, "the nearest car"
+    end
+    return nil, string.format("No car within %.0f m.", SEARCH_RADIUS)
 end
 
 local function report(veh: string, prefix: string, suffix: string)
@@ -156,25 +229,29 @@ local function report(veh: string, prefix: string, suffix: string)
         prefix, engine * 100.0, body * 100.0, parts, tyre, suffix))
 end
 
-local function probe_and_unlock()
-    local veh = current_vehicle()
-    if veh == nil then
-        notify("No vehicle: get inside a car, then press NUMPAD8 again.")
-        return
-    end
+local function unlock(veh: string)
     call("VEHICLE::SET_VEHICLE_DOORS_LOCKED", "h,i32->", veh, lock_value)
     call("VEHICLE::SET_VEHICLE_NEEDS_TO_BE_HOTWIRED", "h,b->", veh, needs_hotwire)
+end
+
+local function probe_and_unlock()
+    local veh, what = target_vehicle()
+    if veh == nil then
+        notify(what)
+        return
+    end
+    unlock(veh)
     defer(READ_DELAY, function()
-        report(veh, "Unlocked", "")
+        report(veh, "Unlocked " .. what, "")
     end)
 end
 
 -- A scrapped car: engine and body damaged, one tyre flat. Not low enough to catch fire,
 -- because a burned wreck is not what the maintenance loop needs to demonstrate.
 local function damage_vehicle()
-    local veh = current_vehicle()
+    local veh, what = target_vehicle()
     if veh == nil then
-        notify("No vehicle: get inside a car first.")
+        notify(what)
         return
     end
     -- Both units are normalised 0..1: passing 600 clamps to 1.0 (measured: no damage at
@@ -185,14 +262,14 @@ local function damage_vehicle()
     call("VEHICLE::SET_VEHICLE_BODY_HEALTH", "h,f32->", veh, 0.85)
     call("VEHICLE::SET_VEHICLE_TYRE_BURST", "h,i32,b,f32->", veh, 0, true, 1.0)
     defer(READ_DELAY, function()
-        report(veh, "Damaged", " - NUMPAD6 to repair")
+        report(veh, "Damaged " .. what, " - NUMPAD6 to repair")
     end)
 end
 
 local function repair_vehicle()
-    local veh = current_vehicle()
+    local veh, what = target_vehicle()
     if veh == nil then
-        notify("No vehicle: get inside a car first.")
+        notify(what)
         return
     end
     -- Per-part setters rather than SET_VEHICLE_FIXED: the parts economy will repair one
@@ -207,8 +284,41 @@ local function repair_vehicle()
     -- real parts system can repair one piece without calling this.
     call("VEHICLE::SET_VEHICLE_FIXED", "h->", veh)
     defer(READ_DELAY, function()
-        report(veh, "Repaired", "")
+        report(veh, "Repaired " .. what, "")
     end)
+end
+
+-- Unlock every car on the block. GET_CLOSEST_VEHICLE always answers with the single
+-- closest vehicle and has no "skip these handles" argument, so the sweep queries a
+-- grid of points around the player and de-duplicates by handle instead.
+local function sweep_block()
+    local _, x, y, z = player_ped()
+    if x == 0.0 and y == 0.0 and z == 0.0 then
+        notify("No player position yet.")
+        return
+    end
+    local seen: { [string]: boolean } = {}
+    local count = 0
+    local steps = math.floor(SWEEP_RADIUS / SWEEP_STEP)
+    for ix = -steps, steps do
+        for iy = -steps, steps do
+            local veh = closest_vehicle_at(x + ix * SWEEP_STEP, y + iy * SWEEP_STEP, z, SWEEP_STEP + 4.0)
+            if veh ~= nil then
+                local key = tostring(veh)
+                if not seen[key] then
+                    seen[key] = true
+                    unlock(veh)
+                    count += 1
+                end
+            end
+        end
+    end
+    if count == 0 then
+        notify("No cars found on the block.")
+    else
+        notify(string.format("Unlocked %d car(s) around you.", count))
+    end
+    log(string.format("sweep: %d car(s), flags %d", count, search_flags))
 end
 
 if not vise.native.available() then
@@ -233,6 +343,8 @@ vise.on_tick(function(dt: number)
         damage_vehicle()
     elseif key_repair() then
         repair_vehicle()
+    elseif key_sweep() then
+        sweep_block()
     end
 
     if enabled then
