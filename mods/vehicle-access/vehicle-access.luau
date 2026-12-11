@@ -5,6 +5,7 @@
 -- NUMPAD9  damage that car (engine, body, one tyre) to test the maintenance loop
 -- NUMPAD6  repair it
 -- NUMPAD4  unlock every car on the block
+-- NUMPAD5  diagnostic: player position and what vehicle lookup actually returns
 --
 -- Feedback is a game notice toast. The VISE overlay draw_text path renders
 -- nothing on this install, so it is not used.
@@ -13,7 +14,7 @@
 -- lands on the next tick. Reading back in the same tick returns the previous value,
 -- which is why every write below is followed by a deferred read.
 
-local VERSION = "0.11.0"
+local VERSION = "0.12.0"
 
 local DEFAULT_DENSITY = 0.0
 local DEFAULT_PED_DENSITY = 0.2
@@ -21,8 +22,10 @@ local DEFAULT_LOCK = 1
 
 local READ_DELAY = 0.25
 
--- How far away a car still counts as "the one I am standing next to".
-local SEARCH_RADIUS = 10.0
+-- How far away a car still counts as "the one I am standing next to". 20 m because
+-- GET_CLOSEST_VEHICLE measures to the vehicle's origin, which for a long truck or a
+-- trailer is metres behind the door you are standing at.
+local SEARCH_RADIUS = 20.0
 -- The block sweep: a grid of query points around the player, each covering
 -- SWEEP_STEP metres. 3x3 points covers roughly a 90 m square for 9 native calls.
 local SWEEP_RADIUS = 36.0
@@ -34,8 +37,22 @@ local SWEEP_STEP = 18.0
 -- answered is remembered.
 local FLAG_CANDIDATES = { 70, 0 }
 
+-- Optional: the shared in-game console page (F4). When it is missing the mod still works
+-- and everything goes to vise.log alone.
+local Console = nil
+do
+    local ok, m = pcall(require, "vanta_console")
+    if ok and type(m) == "table" and type(m.log) == "function" then
+        Console = m
+    end
+end
+
 local function log(msg: string)
-    vise.log("[vehicle-access] " .. msg)
+    if Console ~= nil then
+        Console.log("[vehicle-access] " .. msg)
+    else
+        vise.log("[vehicle-access] " .. msg)
+    end
 end
 
 local function read_number(key: string, fallback: number): number
@@ -105,6 +122,7 @@ local key_probe = bind("NUMPAD8")
 local key_damage = bind("NUMPAD9")
 local key_repair = bind("NUMPAD6")
 local key_sweep = bind("NUMPAD4")
+local key_diag = bind("NUMPAD5")
 
 local function call(name: string, sig: string, ...): (boolean, any)
     return pcall(vise.native.call, name, sig, ...)
@@ -234,6 +252,96 @@ local function unlock(veh: string)
     call("VEHICLE::SET_VEHICLE_NEEDS_TO_BE_HOTWIRED", "h,b->", veh, needs_hotwire)
 end
 
+-- Diagnostic surface. vise.log is not being flushed on this build, so the toast is the
+-- only channel that actually reaches the player: everything the probe learns has to fit
+-- in a notice.
+local function shorten(v: any): string
+    local t = type(v)
+    if t == "nil" then
+        return "nil"
+    elseif t == "string" then
+        if #v <= 12 then
+            return "s:" .. v
+        end
+        return "h#" .. string.sub(v, 1, 8)
+    elseif t == "number" then
+        return string.format("%.6g", v)
+    end
+    return t
+end
+
+-- Hex, not raw: a handle is a binary string, and a null handle is sixteen zero bytes
+-- that render as nothing at all. Printing the bytes is what separates "no vehicle" from
+-- "the call itself failed".
+local function hexhead(v: any): string
+    if type(v) ~= "string" then
+        return shorten(v)
+    end
+    local out = {}
+    for i = 1, math.min(#v, 8) do
+        out[#out + 1] = string.format("%02X", string.byte(v, i))
+    end
+    return table.concat(out, "")
+end
+
+local function probe_call(label: string, sig: string, ...): string
+    local ok, a = pcall(vise.native.call, label, sig, ...)
+    if not ok then
+        return "ERR(" .. string.sub(tostring(a), 1, 40) .. ")"
+    end
+    local ok_ex, exists = call("ENTITY::DOES_ENTITY_EXIST", "h->b", a)
+    local tail = if ok_ex then tostring(exists) else "?"
+    return hexhead(a) .. "|ex=" .. tail
+end
+
+-- Measured 2026-12-10: a 300 m query returned a real, existing vehicle while 10 m and
+-- 40 m returned a null handle, with the player standing beside a truck. So the native
+-- works and something about the sphere does not. Sweeping radii and reporting the
+-- returned vehicle's distance from the player says which: if the 300 m hit is the truck
+-- two metres away, small radii are broken; if it is a car in the next district, the
+-- search is not centred on the player at all.
+local RADII = { 5.0, 10.0, 20.0, 40.0, 80.0, 150.0, 300.0 }
+
+local function distance_to(veh: string, px: number, py: number, pz: number): number
+    local ok, cx, cy, cz = call("ENTITY::GET_ENTITY_COORDS", "h,b->v3", veh, true)
+    if not ok or type(cx) ~= "number" then
+        return -1.0
+    end
+    local dx, dy, dz = cx - px, cy - py, cz - pz
+    return math.sqrt(dx * dx + dy * dy + dz * dz)
+end
+
+local function diagnose()
+    local ped, px, py, pz = player_ped()
+    if ped == nil then
+        notify("diag: no ped")
+        return
+    end
+    local parts = {}
+    local best: string? = nil
+    local best_d = 0.0
+    for _, r in ipairs(RADII) do
+        local ok, veh = call("VEHICLE::GET_CLOSEST_VEHICLE", "v3,f32,u64,i32->h", px, py, pz, r, 0, 70)
+        local label = string.format("%.0f", r)
+        if ok and valid_handle(veh) then
+            local d = distance_to(veh, px, py, pz)
+            parts[#parts + 1] = string.format("%s:%.0fm", label, d)
+            if best == nil or (d >= 0.0 and d < best_d) then
+                best = veh
+                best_d = d
+            end
+        else
+            parts[#parts + 1] = label .. ":null"
+        end
+    end
+    notify("radius " .. table.concat(parts, " "))
+    if best ~= nil then
+        defer(READ_DELAY, function()
+            report(best, string.format("Hit %.1f m away", best_d), "")
+        end)
+    end
+end
+
 local function probe_and_unlock()
     local veh, what = target_vehicle()
     if veh == nil then
@@ -345,10 +453,16 @@ vise.on_tick(function(dt: number)
         repair_vehicle()
     elseif key_sweep() then
         sweep_block()
+    elseif key_diag() then
+        diagnose()
     end
 
     if enabled then
         apply_density()
+    end
+
+    if Console ~= nil and type(Console.tick) == "function" then
+        Console.tick(dt)
     end
 
     run_pending()

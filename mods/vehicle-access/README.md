@@ -83,6 +83,26 @@ starts and then does not move. Pass `false` for "get in and drive".
   GTA V) is tried first and `0` is tried as a fallback; whichever one answers is stored in
   `search_flags` so the probe is paid once. Neither value is confirmed by a signature.
 
+## Watching it happen
+
+`vise.log` is written but buffered, so it looks frozen until enough lines accumulate. Two
+better channels:
+
+- **In game:** press **F4** and open **Vanta Console**. Lines from `vanta_console.luau` are
+  pushed there every half second, and `-- clear --` empties it.
+- **From a shell:** `Get-Content <Larp>\bin\vise.log -Wait -Tail 20`.
+
+Note that `scripts\reminder.luau` (a bundled example) logs a line per second and drowns
+everything else. It belongs in `scripts\.disabled\`.
+
+## Density turns off its own targets
+
+`GET_CLOSEST_VEHICLE` searches the ambient vehicle pool. With the density system on (the
+default) that pool is empty, so the only vehicle a player could unlock is a mission or
+scripted one - which this native does not return. Measured with the player standing at a
+mission truck: 5/10/20/40 m returned a null handle, 80 m and above returned an ordinary car
+64.8 m away. The native was right every time; the streets were empty.
+
 ## Block sweep
 
 `VEHICLE::GET_CLOSEST_VEHICLE` (`v3,f32,u64,i32->h`) has no "skip this handle" argument: it always
