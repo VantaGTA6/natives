@@ -60,6 +60,33 @@ for the higher-confidence tiers. The full license text is in `LICENSE-SCRIPTHOOK
 
 SHA-256 of the file: `E7A5073574DFEB85B26555964C3778434341F5243EE004AD0BDA0D35EC3911DB`
 
+## ragetools/vi-natives
+
+Four files come from [ragetools/vi-natives](https://github.com/ragetools/vi-natives) at commit
+`a8b349159fd28da7a86da203204b39dc5d92173c` (main, 2026-12-07), copied byte for byte from the git
+objects (their git blob ids match upstream):
+
+| File | Upstream path | SHA-256 |
+|---|---|---|
+| `data/ragetools-natives-a8b3491.json` | `natives.json` on the `dist` branch, commit `e1fc1bdeb6a6`, "natives.json built from main a8b34915" | `6D0B1096932329BE2586B8D1BB05D825447DF311EB22D8E2C83C60AF2D26A9F9` |
+| `data/ragetools-enums-b930-a8b3491.json` | `enums/b930.json` | `DCF7C78B2455AB3C7FADE5CFA33514F56EDC6A8428CAF7BC0601CA089B5305F5` |
+| `data/ragetools-structs-b930-a8b3491.json` | `structs/b930.json` | `2A115F2F75E7B0FD64505EDE0295A8A8FF74C7BFA99E1E6E5490BC77BDF6FFD0` |
+| `data/ragetools-game-events-b930-a8b3491.json` | `game-events/b930.json` | `6019EEA740BF6E50A9B442495891E4BA8481EC7C7266DFC5E27C128D881DBA64` |
+
+All describe build `xboxsx-930` (Xbox Series `1.0.2.1`), the same build as the catalog.
+
+**Licence state:** at that commit the repository declares no licence (no `LICENSE` file). The owner
+of this repository obtained the authors' permission to reuse the data; credit goes to the
+ragetools/vi-natives contributors. The `scripts/` folder (their build tooling) is not vendored.
+
+**Third-party content inside it:** the ragetools README states that, where its list has no typed
+signature of its own, parameter types are the binary typing of
+[modpapi/scripthook-vi](https://github.com/modpapi/scripthook-vi)'s NativeDB, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (types only). See `LICENSE-SCRIPTHOOK-VI.txt`.
+
+The data is joined to the catalog by 64-bit hash only and shown as a separate source. It never
+replaces a VISE name, RVA or signature.
+
 ## Scope
 
 This repository only **organizes and publishes** a catalog of names, hashes, RVAs and

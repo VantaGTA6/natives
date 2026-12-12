@@ -1,0 +1,7112 @@
+{
+ "build": "xboxsx-930",
+ "notes": {
+  "id": "joaat of the event name, case-insensitive; stable across builds",
+  "kind": "group 0 only: index in the engine table that maps kinds to ids; may change between builds",
+  "name_match": "phrase = a whole native name, parser enum value name or dictionary word; word = EVENT_ plus one word; two words = EVENT_ plus two words (a few may be coincidences); null = not found",
+  "seen": "posted while the game ran in a capture session",
+  "data_size": "the most GET_EVENT_DATA copies, from the event class; null when unknown"
+ },
+ "events": [
+  {
+   "id": "0xB8CA7AB5",
+   "group": 0,
+   "kind": 0,
+   "name": "EVENT_AI_INVALID",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x89F02B9A",
+   "group": 0,
+   "kind": 1,
+   "name": "EVENT_ACQUAINTANCE_PED_DISLIKE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x19FBE63B",
+   "group": 0,
+   "kind": 2,
+   "name": "EVENT_ACQUAINTANCE_PED_HATE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x95FCABC8",
+   "group": 0,
+   "kind": 3,
+   "name": "EVENT_ACQUAINTANCE_PED_LIKE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE7BDBBA5",
+   "group": 0,
+   "kind": 4,
+   "name": "EVENT_ACQUAINTANCE_PED_RESPECT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1E739F07",
+   "group": 0,
+   "kind": 5,
+   "name": "EVENT_ACQUAINTANCE_PED_WANTED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x6761671F",
+   "group": 0,
+   "kind": 6,
+   "name": "EVENT_ACQUAINTANCE_PED_DISGUISE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7A39BCD6",
+   "group": 0,
+   "kind": 7,
+   "name": "EVENT_ACQUAINTANCE_PED_THIEF",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x585BFA9F",
+   "group": 0,
+   "kind": 8,
+   "name": "EVENT_AMBIENT_CONTENT",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8464037C",
+   "group": 0,
+   "kind": 9,
+   "name": "EVENT_INTERACTION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x490A6D76",
+   "group": 0,
+   "kind": 10,
+   "name": "EVENT_INTERACTION_ACTION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x482D087A",
+   "group": 0,
+   "kind": 11,
+   "name": "EVENT_SHOCKING_PED_PLANTING_EXPLOSIVE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x3FFBC15B",
+   "group": 0,
+   "kind": 12,
+   "name": "EVENT_SHOCKING_PLANTED_EXPLOSIVE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xFDFCDD8C",
+   "group": 0,
+   "kind": 13,
+   "name": "EVENT_ANIMAL_DETECTED_PREY",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5C1D9E3A",
+   "group": 0,
+   "kind": 14,
+   "name": "EVENT_ANIMAL_DETECTED_PREDATOR",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x55278F54",
+   "group": 0,
+   "kind": 15,
+   "name": "EVENT_ANIMAL_DETECTED_THREAT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x22107C24",
+   "group": 0,
+   "kind": 16,
+   "name": "EVENT_ANIMAL_DETECTED_TRAIN",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8D637C64",
+   "group": 0,
+   "kind": 17,
+   "name": "EVENT_ANIMAL_RESPONDED_TO_THREAT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x52348D75",
+   "group": 0,
+   "kind": 18,
+   "name": "EVENT_ANIMAL_TAMING_CALLOUT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7EF1D354",
+   "group": 0,
+   "kind": 19,
+   "name": "EVENT_ANIMAL_PROVOKED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x81174BE7",
+   "group": 0,
+   "kind": 20,
+   "name": "EVENT_CALM_HORSE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x4E3837CD",
+   "group": 0,
+   "kind": 21,
+   "name": "EVENT_PLAYER_IN_CLOSE_PROXIMITY_TO_HORSE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xEF5F96FC",
+   "group": 0,
+   "kind": 22,
+   "name": "EVENT_CALL_FOR_BACKUP",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8B162B76",
+   "group": 0,
+   "kind": 23,
+   "name": "EVENT_CALL_FOR_COVER",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xD6704AEB",
+   "group": 0,
+   "kind": 24,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x0ADCEADB",
+   "group": 0,
+   "kind": 25,
+   "name": "EVENT_CLIMB_LADDER_ON_ROUTE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5E935DEC",
+   "group": 0,
+   "kind": 26,
+   "name": "EVENT_CLIMB_NAVMESH_ON_ROUTE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x18AC17CE",
+   "group": 0,
+   "kind": 27,
+   "name": "EVENT_COMBAT_TAUNT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x0C3BCD61",
+   "group": 0,
+   "kind": 28,
+   "name": "EVENT_COMMUNICATE_EVENT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5C49FE85",
+   "group": 0,
+   "kind": 29,
+   "name": "EVENT_COP_CAR_BEING_STOLEN",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x72B20426",
+   "group": 0,
+   "kind": 30,
+   "name": "EVENT_CRIME_CONFIRMED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xCE863CA3",
+   "group": 0,
+   "kind": 31,
+   "name": "EVENT_CRIME_REPORTED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC5AC88F7",
+   "group": 0,
+   "kind": 32,
+   "name": "EVENT_DAMAGE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xAEEF7F93",
+   "group": 0,
+   "kind": 33,
+   "name": "EVENT_DEATH",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xDCE400E2",
+   "group": 0,
+   "kind": 34,
+   "name": "EVENT_DRAFT_ANIMAL_DETACHED_FROM_VEHICLE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1A6C0A46",
+   "group": 0,
+   "kind": 35,
+   "name": "EVENT_DRAGGED_OUT_CAR",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xEE54986F",
+   "group": 0,
+   "kind": 36,
+   "name": "EVENT_DUMMY_CONVERSION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x42617404",
+   "group": 0,
+   "kind": 37,
+   "name": "EVENT_ENTITY_DISARMED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x6AFC39AD",
+   "group": 0,
+   "kind": 38,
+   "name": "EVENT_ENTITY_HOGTIED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x759AE323",
+   "group": 0,
+   "kind": 39,
+   "name": "EVENT_EXPLOSION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF7954F48",
+   "group": 0,
+   "kind": 40,
+   "name": "EVENT_EXPLOSION_HEARD",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x528A4C04",
+   "group": 0,
+   "kind": 41,
+   "name": "EVENT_FIRE_NEARBY",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x79F3063B",
+   "group": 0,
+   "kind": 42,
+   "name": "EVENT_FLUSH_TASKS",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x52E32D93",
+   "group": 0,
+   "kind": 43,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5D9A0C92",
+   "group": 0,
+   "kind": 44,
+   "name": "EVENT_GET_OUT_OF_WATER",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x74312E71",
+   "group": 0,
+   "kind": 45,
+   "name": "EVENT_GIVE_PED_TASK",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE5D2FD49",
+   "group": 0,
+   "kind": 46,
+   "name": "EVENT_CLEAR_PED_TASKS",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x096906A2",
+   "group": 0,
+   "kind": 47,
+   "name": "EVENT_GUN_AIMED_AT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x4578A51D",
+   "group": 0,
+   "kind": 48,
+   "name": "EVENT_HEADSHOT_BLOCKED_BY_HAT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xEFFF65EE",
+   "group": 0,
+   "kind": 49,
+   "name": "EVENT_HELP_AMBIENT_FRIEND",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x15101E7B",
+   "group": 0,
+   "kind": 50,
+   "name": "EVENT_HOGTIED_ENTITY_PICKED_UP",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x2336D225",
+   "group": 0,
+   "kind": 51,
+   "name": "EVENT_INJURED_CRY_FOR_HELP",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF00A0D83",
+   "group": 0,
+   "kind": 52,
+   "name": "EVENT_INJURED_RIDER",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE4545337",
+   "group": 0,
+   "kind": 53,
+   "name": "EVENT_INJURED_DRIVER",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1478EFD3",
+   "group": 0,
+   "kind": 54,
+   "name": "EVENT_INJURED_OWNER",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA6A917B2",
+   "group": 0,
+   "kind": 55,
+   "name": "EVENT_CRIME_CRY_FOR_HELP",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x33F4E093",
+   "group": 0,
+   "kind": 56,
+   "name": "EVENT_IN_AIR",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5BAEEBD0",
+   "group": 0,
+   "kind": 57,
+   "name": "EVENT_IN_WATER",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xAAB956CC",
+   "group": 0,
+   "kind": 58,
+   "name": "EVENT_KNOCKEDOUT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xAA6D2DC0",
+   "group": 0,
+   "kind": 59,
+   "name": "EVENT_DOWNED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA25B08DF",
+   "group": 0,
+   "kind": 60,
+   "name": "EVENT_LASSO_DETACHED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xDC649C5F",
+   "group": 0,
+   "kind": 61,
+   "name": "EVENT_LASSO_HIT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x2286D516",
+   "group": 0,
+   "kind": 62,
+   "name": "EVENT_BOLAS_HIT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xFEC2C77B",
+   "group": 0,
+   "kind": 63,
+   "name": "EVENT_LEADER_ENTERED_CAR_AS_DRIVER",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x9B29C3AA",
+   "group": 0,
+   "kind": 64,
+   "name": "EVENT_LEADER_ENTERED_COVER",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xFBE1BD43",
+   "group": 0,
+   "kind": 65,
+   "name": "EVENT_LEADER_EXITED_CAR_AS_DRIVER",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x498E3C84",
+   "group": 0,
+   "kind": 66,
+   "name": "EVENT_LEADER_HOLSTERED_WEAPON",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x46E90A03",
+   "group": 0,
+   "kind": 67,
+   "name": "EVENT_LEADER_LEFT_COVER",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE3B83A2C",
+   "group": 0,
+   "kind": 68,
+   "name": "EVENT_LEADER_UNHOLSTERED_WEAPON",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x71B212BD",
+   "group": 0,
+   "kind": 69,
+   "name": "EVENT_MELEE_ACTION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x3DAAE95B",
+   "group": 0,
+   "kind": 70,
+   "name": "EVENT_MOUNTED_COLLISION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1EF1314F",
+   "group": 0,
+   "kind": 71,
+   "name": "EVENT_MUST_LEAVE_BOAT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x3C92FE30",
+   "group": 0,
+   "kind": 72,
+   "name": "EVENT_NEW_TASK",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x122B9F0B",
+   "group": 0,
+   "kind": 73,
+   "name": "EVENT_NONE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC941871B",
+   "group": 0,
+   "kind": 74,
+   "name": "EVENT_OBJECT_COLLISION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x090A2CD5",
+   "group": 0,
+   "kind": 75,
+   "name": "EVENT_ON_FIRE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF1A5E555",
+   "group": 0,
+   "kind": 76,
+   "name": "EVENT_HITCHING_POST",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x9D8ECCC2",
+   "group": 0,
+   "kind": 77,
+   "name": "EVENT_HITCH_ANIMAL",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x817E147F",
+   "group": 0,
+   "kind": 78,
+   "name": "EVENT_CATCH_ITEM",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x71C874AC",
+   "group": 0,
+   "kind": 79,
+   "name": "EVENT_OPEN_DOOR",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x2DE2BE7E",
+   "group": 0,
+   "kind": 80,
+   "name": "EVENT_LOCKED_DOOR",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x599237A0",
+   "group": 0,
+   "kind": 81,
+   "name": "EVENT_BUILDING_ALARM",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xCB0F7744",
+   "group": 0,
+   "kind": 82,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xCA3065D3",
+   "group": 0,
+   "kind": 83,
+   "name": "EVENT_VEHICLE_WAITING_ON_PED_TO_MOVE_AWAY",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8E8CAFE1",
+   "group": 0,
+   "kind": 84,
+   "name": "EVENT_PED_COLLISION_WITH_PED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xAB4087DA",
+   "group": 0,
+   "kind": 85,
+   "name": "EVENT_PED_COLLISION_WITH_PLAYER",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xCF6A7DF9",
+   "group": 0,
+   "kind": 86,
+   "name": "EVENT_PED_ENTERED_MY_VEHICLE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8F2C7B5D",
+   "group": 0,
+   "kind": 87,
+   "name": "EVENT_PED_JACKING_MY_VEHICLE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x10767997",
+   "group": 0,
+   "kind": 88,
+   "name": "EVENT_PED_ON_VEHICLE_ROOF",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA44CD273",
+   "group": 0,
+   "kind": 89,
+   "name": "EVENT_PERSCHAR_PED_SPAWNED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xD7092502",
+   "group": 0,
+   "kind": 90,
+   "name": "EVENT_PICKUP_CARRIABLE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x4086BF1A",
+   "group": 0,
+   "kind": 91,
+   "name": "EVENT_PLACE_CARRIABLE_ONTO_PARENT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x6BFF0006",
+   "group": 0,
+   "kind": 92,
+   "name": "EVENT_PLAYER_ANTAGONIZED_PED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x93B7032F",
+   "group": 0,
+   "kind": 93,
+   "name": "EVENT_PLAYER_ESCALATED_PED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x12AB59DE",
+   "group": 0,
+   "kind": 94,
+   "name": "EVENT_PLAYER_GREETED_PED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xDA67DA53",
+   "group": 0,
+   "kind": 95,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x57EAE0F8",
+   "group": 0,
+   "kind": 96,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x813399C8",
+   "group": 0,
+   "kind": 97,
+   "name": "EVENT_INTERACTION_TRANSITION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x97A4BC9A",
+   "group": 0,
+   "kind": 98,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x52AE9189",
+   "group": 0,
+   "kind": 99,
+   "name": "EVENT_PLAYER_PROMPT_TRIGGERED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xDB08A9E2",
+   "group": 0,
+   "kind": 100,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xB1C5FC59",
+   "group": 0,
+   "kind": 101,
+   "name": "EVENT_PLAYER_STRIPPED_WEAPON",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x12F893C4",
+   "group": 0,
+   "kind": 102,
+   "name": "EVENT_PLAYER_COLLISION_WITH_PED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xB34C8368",
+   "group": 0,
+   "kind": 103,
+   "name": "EVENT_PLAYER_HAT_KNOCKED_OFF",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1DB4E259",
+   "group": 0,
+   "kind": 104,
+   "name": "EVENT_PLAYER_HAT_REMOVED_AT_SHOP",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x790E0287",
+   "group": 0,
+   "kind": 105,
+   "name": "EVENT_PED_HAT_KNOCKED_OFF",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xFEE4159D",
+   "group": 0,
+   "kind": 106,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x461B885F",
+   "group": 0,
+   "kind": 107,
+   "name": "EVENT_PLAYER_LOOK_FOCUS",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x9BB8CEB6",
+   "group": 0,
+   "kind": 108,
+   "name": "EVENT_PLAYER_MOUNT_WILD_HORSE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x50A7F350",
+   "group": 0,
+   "kind": 109,
+   "name": "EVENT_PLAYER_ON_ROOFTOP",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x880C5B5C",
+   "group": 0,
+   "kind": 110,
+   "name": "EVENT_PLAYER_APPROACHED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x18BCBD4D",
+   "group": 0,
+   "kind": 111,
+   "name": "EVENT_PLAYER_SIM_UPDATE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x319BB142",
+   "group": 0,
+   "kind": 112,
+   "name": "EVENT_PLAYER_ROBBED_PED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC7894DF9",
+   "group": 0,
+   "kind": 113,
+   "name": "EVENT_POTENTIAL_BE_WALKED_INTO",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x26C4368E",
+   "group": 0,
+   "kind": 114,
+   "name": "EVENT_POTENTIAL_BLAST",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE36E5C71",
+   "group": 0,
+   "kind": 115,
+   "name": "EVENT_POTENTIAL_GET_RUN_OVER",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC619BE76",
+   "group": 0,
+   "kind": 116,
+   "name": "EVENT_POTENTIAL_WALK_INTO_FIRE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x76DF39D5",
+   "group": 0,
+   "kind": 117,
+   "name": "EVENT_POTENTIAL_WALK_INTO_OBJECT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7C53B7B0",
+   "group": 0,
+   "kind": 118,
+   "name": "EVENT_POTENTIAL_WALK_INTO_VEHICLE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xEE65D5C7",
+   "group": 0,
+   "kind": 119,
+   "name": "EVENT_PROVIDING_COVER",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x2AFDF363",
+   "group": 0,
+   "kind": 120,
+   "name": "EVENT_PULLED_FROM_MOUNT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x14B1352F",
+   "group": 0,
+   "kind": 121,
+   "name": "EVENT_RAN_OVER_PED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": true,
+   "data_size": 32
+  },
+  {
+   "id": "0xC2F56A5B",
+   "group": 0,
+   "kind": 122,
+   "name": "EVENT_REACTION_COMBAT_VICTORY",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x280860F0",
+   "group": 0,
+   "kind": 123,
+   "name": "EVENT_REACTION_INVESTIGATE_THREAT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8368EC21",
+   "group": 0,
+   "kind": 124,
+   "name": "EVENT_REVIVED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x0F513B99",
+   "group": 0,
+   "kind": 125,
+   "name": "EVENT_SCRIPT_COMMAND",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xEC6681EB",
+   "group": 0,
+   "kind": 126,
+   "name": "EVENT_SHOCKING_AUDIBLE_REACTION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x595145C4",
+   "group": 0,
+   "kind": 127,
+   "name": "EVENT_SHOCKING_BEAT_ALARMING",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF5438B5B",
+   "group": 0,
+   "kind": 128,
+   "name": "EVENT_SHOCKING_BEAT_AMUSING",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1E9F2A26",
+   "group": 0,
+   "kind": 129,
+   "name": "EVENT_SHOCKING_BEAT_DANGEROUS",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x0959CFC4",
+   "group": 0,
+   "kind": 130,
+   "name": "EVENT_SHOCKING_DISTURBANCE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x040A3CCD",
+   "group": 0,
+   "kind": 131,
+   "name": "EVENT_SHOCKING_BEAT_DISTURBING",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xAE866A5F",
+   "group": 0,
+   "kind": 132,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x53D527FA",
+   "group": 0,
+   "kind": 133,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x67C4DE36",
+   "group": 0,
+   "kind": 134,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x439CEBBB",
+   "group": 0,
+   "kind": 135,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8E706B71",
+   "group": 0,
+   "kind": 136,
+   "name": "EVENT_SHOCKING_BEAT_SURPRISING",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1D8B1F8C",
+   "group": 0,
+   "kind": 137,
+   "name": "EVENT_SHOCKING_BEAT_TERRIFYING",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE802558B",
+   "group": 0,
+   "kind": 138,
+   "name": "EVENT_SHOCKING_CAR_ALARM",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x32750C56",
+   "group": 0,
+   "kind": 139,
+   "name": "EVENT_SHOCKING_PURSUIT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7951C37A",
+   "group": 0,
+   "kind": 140,
+   "name": "EVENT_SHOCKING_CAR_CRASH",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x224795FB",
+   "group": 0,
+   "kind": 141,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xB022B78E",
+   "group": 0,
+   "kind": 142,
+   "name": "EVENT_SHOCKING_BICYCLE_CRASH",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x89459A9E",
+   "group": 0,
+   "kind": 143,
+   "name": "EVENT_SHOCKING_BREACH_ATTEMPT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xAD762E84",
+   "group": 0,
+   "kind": 144,
+   "name": "EVENT_SHOCKING_CAR_PILE_UP",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF51F5F50",
+   "group": 0,
+   "kind": 145,
+   "name": "EVENT_SHOCKING_CAR_ON_CAR",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x46F90E68",
+   "group": 0,
+   "kind": 146,
+   "name": "EVENT_SHOCKING_CRIME_SCENE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE04009DC",
+   "group": 0,
+   "kind": 147,
+   "name": "EVENT_SHOCKING_DANGEROUS_ANIMAL",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x33D080D9",
+   "group": 0,
+   "kind": 148,
+   "name": "EVENT_SHOCKING_DEAD_BODY",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xD942C474",
+   "group": 0,
+   "kind": 149,
+   "name": "EVENT_SHOCKING_GUARD_DOG_BARKING",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF5F1C51E",
+   "group": 0,
+   "kind": 150,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x33FB6EA2",
+   "group": 0,
+   "kind": 151,
+   "name": "EVENT_SHOCKING_DOOR_BARGED_OPEN",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xD5E05F36",
+   "group": 0,
+   "kind": 152,
+   "name": "EVENT_SHOCKING_DOOR_BROKEN",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x6F129DD3",
+   "group": 0,
+   "kind": 153,
+   "name": "EVENT_SHOCKING_DRIVING_ON_PAVEMENT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE7D6243E",
+   "group": 0,
+   "kind": 154,
+   "name": "EVENT_SHOCKING_BICYCLE_ON_PAVEMENT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x34EF1AA6",
+   "group": 0,
+   "kind": 155,
+   "name": "EVENT_SHOCKING_ENGINE_REVVED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x36EF5D7E",
+   "group": 0,
+   "kind": 156,
+   "name": "EVENT_SHOCKING_ENTERED_INTERIOR",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x9AF69828",
+   "group": 0,
+   "kind": 157,
+   "name": "EVENT_SHOCKING_ENTITY_LASSOED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA0847427",
+   "group": 0,
+   "kind": 158,
+   "name": "EVENT_SHOCKING_ENTITY_HOGTIED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x72C7FAD9",
+   "group": 0,
+   "kind": 159,
+   "name": "EVENT_SHOCKING_EQUIPPED_MASK",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x0CF2ED23",
+   "group": 0,
+   "kind": 160,
+   "name": "EVENT_SHOCKING_EXPLOSION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x3900714D",
+   "group": 0,
+   "kind": 161,
+   "name": "EVENT_SHOCKING_FIRE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xCF29CFED",
+   "group": 0,
+   "kind": 162,
+   "name": "EVENT_SHOCKING_FISHING_CAST",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x49862A93",
+   "group": 0,
+   "kind": 163,
+   "name": "EVENT_SHOCKING_FLEEING_PED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x4BC7A356",
+   "group": 0,
+   "kind": 164,
+   "name": "EVENT_SHOCKING_FLEEING_VEHICLE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xDCF8FE39",
+   "group": 0,
+   "kind": 165,
+   "name": "EVENT_SHOT_FIRED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x639E9054",
+   "group": 0,
+   "kind": 166,
+   "name": "EVENT_SHOCKING_HELICOPTER_OVERHEAD",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1DE0D741",
+   "group": 0,
+   "kind": 167,
+   "name": "EVENT_SHOCKING_PED_ENTERED_COVER",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7D1C3621",
+   "group": 0,
+   "kind": 168,
+   "name": "EVENT_SHOCKING_PED_FALLING",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF4B240AF",
+   "group": 0,
+   "kind": 169,
+   "name": "EVENT_SHOCKING_PED_JUMP",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x22826952",
+   "group": 0,
+   "kind": 170,
+   "name": "EVENT_SHOCKING_PLAYER_LAND",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x561A9F4D",
+   "group": 0,
+   "kind": 171,
+   "name": "EVENT_SHOCKING_PLAYER_CLIMB",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x633778E2",
+   "group": 0,
+   "kind": 172,
+   "name": "EVENT_SHOCKING_PED_KNOCKED_INTO_BY_PLAYER",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xAAF9BD68",
+   "group": 0,
+   "kind": 173,
+   "name": "EVENT_SHOCKING_PED_KNOCKED_OUT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x68F31E63",
+   "group": 0,
+   "kind": 174,
+   "name": "EVENT_SHOCKING_PED_LEAPT_TO_TRANSPORT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x09099FC1",
+   "group": 0,
+   "kind": 175,
+   "name": "EVENT_SHOCKING_HIJACKING",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x55FF7343",
+   "group": 0,
+   "kind": 176,
+   "name": "EVENT_SHOCKING_HORN_SOUNDED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x0C2EF0EA",
+   "group": 0,
+   "kind": 177,
+   "name": "EVENT_SHOCKING_HORSE_REARED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xEA11669E",
+   "group": 0,
+   "kind": 178,
+   "name": "EVENT_SHOCKING_HORSE_FLEE_FROM_PLAYER_PROMPT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x35A71062",
+   "group": 0,
+   "kind": 179,
+   "name": "EVENT_SHOCKING_THROWN_FROM_HORSE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1783EAF6",
+   "group": 0,
+   "kind": 180,
+   "name": "EVENT_SHOCKING_IN_DANGEROUS_VEHICLE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5ECB6945",
+   "group": 0,
+   "kind": 181,
+   "name": "EVENT_SHOCKING_INJURED_PED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x4CC64D01",
+   "group": 0,
+   "kind": 182,
+   "name": "EVENT_SHOCKING_LAW_ARRESTING_CRIMINAL",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x97A13220",
+   "group": 0,
+   "kind": 183,
+   "name": "EVENT_SHOCKING_LOCK_PICKED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5880CAFF",
+   "group": 0,
+   "kind": 184,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x0517BD12",
+   "group": 0,
+   "kind": 185,
+   "name": "EVENT_SHOCKING_MAD_DRIVER",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x59A261EB",
+   "group": 0,
+   "kind": 186,
+   "name": "EVENT_SHOCKING_MAD_DRIVER_EXTREME",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x0519C95F",
+   "group": 0,
+   "kind": 187,
+   "name": "EVENT_SHOCKING_MAD_DRIVER_BICYCLE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x73DBE22C",
+   "group": 0,
+   "kind": 188,
+   "name": "EVENT_SHOCKING_MELEE_FIGHT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xBD536118",
+   "group": 0,
+   "kind": 189,
+   "name": "EVENT_SHOCKING_ITEM_STOLEN",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xDADC8A7D",
+   "group": 0,
+   "kind": 190,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x47A1719B",
+   "group": 0,
+   "kind": 191,
+   "name": "EVENT_SHOCKING_MOUNT_STOLEN",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5E0C91D2",
+   "group": 0,
+   "kind": 192,
+   "name": "EVENT_SHOCKING_MUGGING",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x97707C11",
+   "group": 0,
+   "kind": 193,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x50D7A54B",
+   "group": 0,
+   "kind": 194,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8B8F7725",
+   "group": 0,
+   "kind": 195,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1FB3C4A0",
+   "group": 0,
+   "kind": 196,
+   "name": "EVENT_SHOCKING_MULTIKILL",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xB058C3DC",
+   "group": 0,
+   "kind": 197,
+   "name": "EVENT_SHOCKING_NON_VIOLENT_WEAPON_AIMED_AT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA0562A38",
+   "group": 0,
+   "kind": 198,
+   "name": "EVENT_SHOCKING_PAIN_VOCALIZATION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xB1DF27FD",
+   "group": 0,
+   "kind": 199,
+   "name": "EVENT_SHOCKING_PED_RUN_OVER",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5ED5CC56",
+   "group": 0,
+   "kind": 200,
+   "name": "EVENT_SHOCKING_PED_SCREAMED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1E2F0411",
+   "group": 0,
+   "kind": 201,
+   "name": "EVENT_SHOCKING_PED_SHOT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xDD65ED41",
+   "group": 0,
+   "kind": 202,
+   "name": "EVENT_SHOCKING_PED_TIED_BY_BOLAS",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x26CA459A",
+   "group": 0,
+   "kind": 203,
+   "name": "EVENT_SHOCKING_PLANE_FLY_BY",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xDCB7F381",
+   "group": 0,
+   "kind": 204,
+   "name": "EVENT_SHOCKING_PLAYER_ARRIVAL",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC0475B5F",
+   "group": 0,
+   "kind": 205,
+   "name": "EVENT_SHOCKING_PLAYER_GRIEFING",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7C3979A2",
+   "group": 0,
+   "kind": 206,
+   "name": "EVENT_SHOCKING_PLAYER_RESTING",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x0FF7DE6D",
+   "group": 0,
+   "kind": 207,
+   "name": "EVENT_SHOCKING_PLAYER_RUNNING",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8EF76F8E",
+   "group": 0,
+   "kind": 208,
+   "name": "EVENT_SHOCKING_PLAYER_CROUCHING",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x41AC85D6",
+   "group": 0,
+   "kind": 209,
+   "name": "EVENT_SHOCKING_PLAYER_PRONE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE51E8AE0",
+   "group": 0,
+   "kind": 210,
+   "name": "EVENT_SHOCKING_PLAYER_WITHIN_LOCKDOWN_REGION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC65DCDDE",
+   "group": 0,
+   "kind": 211,
+   "name": "EVENT_SHOCKING_POTENTIAL_BLAST",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x9AEB6443",
+   "group": 0,
+   "kind": 212,
+   "name": "EVENT_SHOCKING_PROPERTY_DAMAGE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8BB61173",
+   "group": 0,
+   "kind": 213,
+   "name": "EVENT_SHOCKING_REACTION_TEST_LOW",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7C118863",
+   "group": 0,
+   "kind": 214,
+   "name": "EVENT_SHOCKING_REACTION_TEST_MEDIUM",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5152FFF9",
+   "group": 0,
+   "kind": 215,
+   "name": "EVENT_SHOCKING_REACTION_TEST_HIGH",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x9CDBB3EE",
+   "group": 0,
+   "kind": 216,
+   "name": "EVENT_SHOCKING_RUNNING_STAMPEDE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x0460F8F4",
+   "group": 0,
+   "kind": 217,
+   "name": "EVENT_SHOCKING_SEEN_CAR_STOLEN",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xAF16E7CE",
+   "group": 0,
+   "kind": 218,
+   "name": "EVENT_SHOCKING_SEEN_CONFRONTATION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xCB6E929C",
+   "group": 0,
+   "kind": 219,
+   "name": "EVENT_SHOCKING_SEEN_GANG_FIGHT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x73221D75",
+   "group": 0,
+   "kind": 220,
+   "name": "EVENT_SHOCKING_SEEN_INSULT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF5C6180C",
+   "group": 0,
+   "kind": 221,
+   "name": "EVENT_SHOCKING_SEEN_MELEE_ACTION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x17A52FFA",
+   "group": 0,
+   "kind": 222,
+   "name": "EVENT_VEHICLE_BURNOUT",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x2CA3408A",
+   "group": 0,
+   "kind": 223,
+   "name": "EVENT_SHOCKING_INTERESTING_MELEE_FIGHT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7E523EEC",
+   "group": 0,
+   "kind": 224,
+   "name": "EVENT_SHOCKING_ABANDONED_VEHICLE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC1A3AC57",
+   "group": 0,
+   "kind": 225,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x66A7602B",
+   "group": 0,
+   "kind": 226,
+   "name": "EVENT_SHOCKING_SEEN_PED_KILLED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x68545E5E",
+   "group": 0,
+   "kind": 227,
+   "name": "EVENT_SHOCKING_SEEN_PED_LOOTED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x87289455",
+   "group": 0,
+   "kind": 228,
+   "name": "EVENT_SHOCKING_SEEN_PED_ROBBED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xCC1D4D67",
+   "group": 0,
+   "kind": 229,
+   "name": "EVENT_SHOCKING_SEEN_PED_INTIMIDATED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x309B9784",
+   "group": 0,
+   "kind": 230,
+   "name": "EVENT_HOSTAGE_ACTION",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x60A9A21C",
+   "group": 0,
+   "kind": 231,
+   "name": "EVENT_SHOCKING_SEEN_VEHICLE_TOWED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xEE97FCE0",
+   "group": 0,
+   "kind": 232,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA8EB49D9",
+   "group": 0,
+   "kind": 233,
+   "name": "EVENT_SHOCKING_SEEN_WEAPON_THREAT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8725BA7C",
+   "group": 0,
+   "kind": 234,
+   "name": "EVENT_SHOCKING_SUBMERGED_VEHICLE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x79D537BA",
+   "group": 0,
+   "kind": 235,
+   "name": "EVENT_SHOCKING_WINDOW_SMASHED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x0D2A24A2",
+   "group": 0,
+   "kind": 236,
+   "name": "EVENT_SHOCKING_SHOP_ROBBED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xD010B1D3",
+   "group": 0,
+   "kind": 237,
+   "name": "EVENT_SHOCKING_SIREN",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x4E24D5C5",
+   "group": 0,
+   "kind": 238,
+   "name": "EVENT_SHOCKING_SPEECH",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xBC8B7ABE",
+   "group": 0,
+   "kind": 239,
+   "name": "EVENT_SHOCKING_STRANGE_OUTFIT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8822BA19",
+   "group": 0,
+   "kind": 240,
+   "name": "EVENT_SHOCKING_STUDIO_BOMB",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xEFA1A46A",
+   "group": 0,
+   "kind": 241,
+   "name": "EVENT_SHOCKING_TRAIN_WHISTLE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x6985F269",
+   "group": 0,
+   "kind": 242,
+   "name": "EVENT_SHOCKING_TRESPASSING",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x08E59E4F",
+   "group": 0,
+   "kind": 243,
+   "name": "EVENT_SHOCKING_UNCONSCIOUS_PED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xDE2EEE02",
+   "group": 0,
+   "kind": 244,
+   "name": "EVENT_SHOCKING_VISIBLE_REACTION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x76C8628C",
+   "group": 0,
+   "kind": 245,
+   "name": "EVENT_SHOCKING_VISIBLE_WEAPON",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1E6BE82C",
+   "group": 0,
+   "kind": 246,
+   "name": "EVENT_SHOCKING_VISIBLE_LIT_EXPLOSIVE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x920F5EDC",
+   "group": 0,
+   "kind": 247,
+   "name": "EVENT_SHOCKING_WEAPON_DRAWN",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x188FF3BD",
+   "group": 0,
+   "kind": 248,
+   "name": "EVENT_SHOCKING_WITNESS_CALL_FOR_LAW",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xD8F0302C",
+   "group": 0,
+   "kind": 249,
+   "name": "EVENT_SHOCKING_WITNESS_REPORTING",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x825C9160",
+   "group": 0,
+   "kind": 250,
+   "name": "EVENT_SHOCKING_PED_DROPPED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x869B8564",
+   "group": 0,
+   "kind": 251,
+   "name": "EVENT_SHOCKING_BAIT_DROPPED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x956E93B5",
+   "group": 0,
+   "kind": 252,
+   "name": "EVENT_SHOCKING_PLAYER_DUEL",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE770188C",
+   "group": 0,
+   "kind": 253,
+   "name": "EVENT_CRIME_WITNESSED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC3B89B1B",
+   "group": 0,
+   "kind": 254,
+   "name": "EVENT_POTENTIAL_CRIME",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xCC3D4DA0",
+   "group": 0,
+   "kind": 255,
+   "name": "EVENT_POTENTIAL_THREAT_APPROACHING",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x36BFB752",
+   "group": 0,
+   "kind": 256,
+   "name": "EVENT_ARMED_PED_APPROACHING",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x349C4D9F",
+   "group": 0,
+   "kind": 257,
+   "name": "EVENT_RIDER_DISMOUNTED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5E8AEDB5",
+   "group": 0,
+   "kind": 258,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA62B9EBA",
+   "group": 0,
+   "kind": 259,
+   "name": "EVENT_SHOT_FIRED_BULLET_IMPACT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xBE4F7341",
+   "group": 0,
+   "kind": 260,
+   "name": "EVENT_SHOT_FIRED_WHIZZED_BY",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x911F4999",
+   "group": 0,
+   "kind": 261,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF2BDB4D3",
+   "group": 0,
+   "kind": 262,
+   "name": "EVENT_FRIENDLY_AIMED_AT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x476EB02F",
+   "group": 0,
+   "kind": 263,
+   "name": "EVENT_SHOUT_BLOCKING_LOS",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE4CBAC49",
+   "group": 0,
+   "kind": 264,
+   "name": "EVENT_SHOUT_TARGET_POSITION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xD32F6C76",
+   "group": 0,
+   "kind": 265,
+   "name": "EVENT_STATIC_COUNT_REACHED_MAX",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xD8A57B9E",
+   "group": 0,
+   "kind": 266,
+   "name": "EVENT_STUCK_IN_AIR",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x6A2E9047",
+   "group": 0,
+   "kind": 267,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x4FC5F7A9",
+   "group": 0,
+   "kind": 268,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x687E3ABA",
+   "group": 0,
+   "kind": 269,
+   "name": "EVENT_UNIDENTIFIED_PED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x3F844EF0",
+   "group": 0,
+   "kind": 270,
+   "name": "EVENT_VEHICLE_COLLISION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xFAE8B02A",
+   "group": 0,
+   "kind": 271,
+   "name": "EVENT_VEHICLE_DAMAGE_WEAPON",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x935EEB9E",
+   "group": 0,
+   "kind": 272,
+   "name": "EVENT_VEHICLE_ON_FIRE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC12C246E",
+   "group": 0,
+   "kind": 273,
+   "name": "EVENT_WHISTLING_HEARD",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x2DEA4697",
+   "group": 0,
+   "kind": 274,
+   "name": "EVENT_DISTURBANCE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x18010D37",
+   "group": 0,
+   "kind": 275,
+   "name": "EVENT_ENTITY_DAMAGED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": true,
+   "data_size": null
+  },
+  {
+   "id": "0xED53F1A6",
+   "group": 0,
+   "kind": 276,
+   "name": "EVENT_ENTITY_BROKEN",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7FDA4C5A",
+   "group": 0,
+   "kind": 277,
+   "name": "EVENT_ENTITY_DESTROYED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x2BDD985F",
+   "group": 0,
+   "kind": 278,
+   "name": "EVENT_PED_CREATED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": true,
+   "data_size": null
+  },
+  {
+   "id": "0x60F35A24",
+   "group": 0,
+   "kind": 279,
+   "name": "EVENT_PED_DESTROYED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x90F48BEB",
+   "group": 0,
+   "kind": 280,
+   "name": "EVENT_VEHICLE_CREATED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": true,
+   "data_size": 16
+  },
+  {
+   "id": "0xB69B22C7",
+   "group": 0,
+   "kind": 281,
+   "name": "EVENT_VEHICLE_DESTROYED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": true,
+   "data_size": 16
+  },
+  {
+   "id": "0x81076D3B",
+   "group": 0,
+   "kind": 282,
+   "name": "EVENT_WITHIN_GUN_COMBAT_AREA",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC6BC3DB5",
+   "group": 0,
+   "kind": 283,
+   "name": "EVENT_WITHIN_LAW_RESPONSE_AREA",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xBB10C8A0",
+   "group": 0,
+   "kind": 284,
+   "name": "EVENT_PLAYER_UNABLE_TO_ENTER_VEHICLE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7947C4E9",
+   "group": 0,
+   "kind": 285,
+   "name": "EVENT_SCENARIO_FORCE_ACTION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xCF3B2D41",
+   "group": 0,
+   "kind": 286,
+   "name": "EVENT_STAT_VALUE_CHANGED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": true,
+   "data_size": 24
+  },
+  {
+   "id": "0x68E996AB",
+   "group": 0,
+   "kind": 287,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x0D2C1A3D",
+   "group": 0,
+   "kind": 288,
+   "name": "EVENT_STUNT_JUMP",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF79F5B8B",
+   "group": 0,
+   "kind": 289,
+   "name": "EVENT_ENTITY_EXPLOSION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xFF6E7EC0",
+   "group": 0,
+   "kind": 290,
+   "name": "EVENT_PLAYER_EXPLOSION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x3337473C",
+   "group": 0,
+   "kind": 291,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xBBDD84D5",
+   "group": 0,
+   "kind": 292,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xFC687901",
+   "group": 0,
+   "kind": 293,
+   "name": "EVENT_TRANSITION_TO_HOGTIED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x4B782E94",
+   "group": 0,
+   "kind": 294,
+   "name": "EVENT_HOGTIED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1F689142",
+   "group": 0,
+   "kind": 295,
+   "name": "EVENT_GET_UP",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA5E4EAF7",
+   "group": 0,
+   "kind": 296,
+   "name": "EVENT_LOOT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA608435E",
+   "group": 0,
+   "kind": 297,
+   "name": "EVENT_LOOT_VALIDATION_FAIL",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x61C22F58",
+   "group": 0,
+   "kind": 298,
+   "name": "EVENT_LOOT_PLANT_START",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC649563F",
+   "group": 0,
+   "kind": 299,
+   "name": "EVENT_MOUNT_REACTION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE472E75C",
+   "group": 0,
+   "kind": 300,
+   "name": "EVENT_SADDLE_TRANSFER",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x48061112",
+   "group": 0,
+   "kind": 301,
+   "name": "EVENT_CARRIABLE_UPDATE_CARRY_STATE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": true,
+   "data_size": 68
+  },
+  {
+   "id": "0x40702B55",
+   "group": 0,
+   "kind": 302,
+   "name": "EVENT_INVENTORY_ITEM_PICKED_UP",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x59B9C9D6",
+   "group": 0,
+   "kind": 303,
+   "name": "EVENT_INVENTORY_ITEM_REMOVED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x54772845",
+   "group": 0,
+   "kind": 304,
+   "name": "EVENT_BUCKED_OFF",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x61A674E4",
+   "group": 0,
+   "kind": 305,
+   "name": "EVENT_MOUNT_OVERSPURRED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x043D3DFB",
+   "group": 0,
+   "kind": 306,
+   "name": "EVENT_START_CONVERSATION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x627F9E9D",
+   "group": 0,
+   "kind": 307,
+   "name": "EVENT_STOP_CONVERSATION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xDE1126F3",
+   "group": 0,
+   "kind": 308,
+   "name": "EVENT_MISS_INTENDED_TARGET",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x89AB08C3",
+   "group": 0,
+   "kind": 309,
+   "name": "EVENT_CALM_PED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x4F1BB748",
+   "group": 0,
+   "kind": 310,
+   "name": "EVENT_PED_WHISTLE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x57D685CA",
+   "group": 0,
+   "kind": 311,
+   "name": "EVENT_PLAYER_DEBUG_TELEPORTED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE201BC38",
+   "group": 0,
+   "kind": 312,
+   "name": "EVENT_HORSE_STARTED_BREAKING",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x0D078005",
+   "group": 0,
+   "kind": 313,
+   "name": "EVENT_HORSE_BROKEN",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xCA9EF433",
+   "group": 0,
+   "kind": 314,
+   "name": "EVENT_PICKUP_SPAWNED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8C8C49F3",
+   "group": 0,
+   "kind": 315,
+   "name": "EVENT_DEBUG_SETUP_CUTSCENE_WORLD_STATE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xAE1E92AB",
+   "group": 0,
+   "kind": 316,
+   "name": "EVENT_WAIT_FOR_INTERACTION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xDB3269D0",
+   "group": 0,
+   "kind": 317,
+   "name": "EVENT_CHALLENGE_REWARD",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x98D68310",
+   "group": 0,
+   "kind": 318,
+   "name": "EVENT_OBJECT_INTERACTION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5096DA63",
+   "group": 0,
+   "kind": 319,
+   "name": "EVENT_CONTAINER_INTERACTION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8CB61765",
+   "group": 0,
+   "kind": 320,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7D1EF05A",
+   "group": 0,
+   "kind": 321,
+   "name": "EVENT_ITEM_PROMPT_INFO_REQUEST",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": true,
+   "data_size": 28
+  },
+  {
+   "id": "0xDD49DDE5",
+   "group": 0,
+   "kind": 322,
+   "name": "EVENT_CARRIABLE_PROMPT_INFO_REQUEST",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x19C1F20F",
+   "group": 0,
+   "kind": 323,
+   "name": "EVENT_HEARD_DEAD_PED_COLLISION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xD93DDEDA",
+   "group": 0,
+   "kind": 324,
+   "name": "EVENT_RECOVER_AFTER_KNOCKOUT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x3114B476",
+   "group": 0,
+   "kind": 325,
+   "name": "EVENT_PRE_MELEE_KILL",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xBB1EEFDA",
+   "group": 0,
+   "kind": 326,
+   "name": "EVENT_SEEN_TERRIFIED_PED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5C9AF519",
+   "group": 0,
+   "kind": 327,
+   "name": "EVENT_REVIVE_ENTITY",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x6A5A17E5",
+   "group": 0,
+   "kind": 328,
+   "name": "EVENT_TRIGGERED_ANIMAL_WRITHE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x62AE6A25",
+   "group": 0,
+   "kind": 329,
+   "name": "EVENT_PLAYER_HORSE_AGITATED_BY_ANIMAL",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x86EF65CE",
+   "group": 0,
+   "kind": 330,
+   "name": "EVENT_MOUNT_DAMAGED_BY_PLAYER",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x50870403",
+   "group": 0,
+   "kind": 331,
+   "name": "EVENT_CHALLENGE_GOAL_COMPLETE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": true,
+   "data_size": 4
+  },
+  {
+   "id": "0x63813030",
+   "group": 0,
+   "kind": 332,
+   "name": "EVENT_CHALLENGE_GOAL_UPDATE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": true,
+   "data_size": 4
+  },
+  {
+   "id": "0xC9AEA93D",
+   "group": 0,
+   "kind": 333,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x9CC3EB89",
+   "group": 0,
+   "kind": 334,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 36
+  },
+  {
+   "id": "0xBE8D7BED",
+   "group": 0,
+   "kind": 335,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 36
+  },
+  {
+   "id": "0xBF113090",
+   "group": 0,
+   "kind": 336,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 40
+  },
+  {
+   "id": "0x3B4EC87D",
+   "group": 0,
+   "kind": 337,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x2E49E9CC",
+   "group": 0,
+   "kind": 338,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 36
+  },
+  {
+   "id": "0x303F87BC",
+   "group": 0,
+   "kind": 339,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xCFA15607",
+   "group": 0,
+   "kind": 340,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x6F4D7AEA",
+   "group": 0,
+   "kind": 341,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 36
+  },
+  {
+   "id": "0x4492C506",
+   "group": 0,
+   "kind": 342,
+   "name": "EVENT_SHOCKING_PLAYER_REVIVED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x522C988B",
+   "group": 0,
+   "kind": 343,
+   "name": "EVENT_SHOCKING_REACTION_TEST_ACTIVE_LOOK",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xFEF81BA0",
+   "group": 0,
+   "kind": 344,
+   "name": "EVENT_PROCEDURAL_REACTION",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xB6C5B407",
+   "group": 0,
+   "kind": 345,
+   "name": "EVENT_UNIT_TEST_SCENARIO_EXIT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x571D4386",
+   "group": 0,
+   "kind": 346,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE98B1A80",
+   "group": 0,
+   "kind": 347,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7DCA20A5",
+   "group": 0,
+   "kind": 348,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x4BD7CC32",
+   "group": 0,
+   "kind": 349,
+   "name": "EVENT_OWNED_ENTITY_INTERACTION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x554909BF",
+   "group": 0,
+   "kind": 350,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x9431D1D5",
+   "group": 0,
+   "kind": 351,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x139B1DA7",
+   "group": 0,
+   "kind": 352,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xD0CB2BCA",
+   "group": 0,
+   "kind": 353,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xCD84C5BA",
+   "group": 0,
+   "kind": 354,
+   "name": "EVENT_ACQUAINTANCE_PED_SPOTTED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x6C92E3EA",
+   "group": 0,
+   "kind": 355,
+   "name": "EVENT_REGION_CHANGED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": true,
+   "data_size": 48
+  },
+  {
+   "id": "0xA7EFE1E9",
+   "group": 0,
+   "kind": 356,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x80905CCC",
+   "group": 0,
+   "kind": 357,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF9B1C54F",
+   "group": 0,
+   "kind": 358,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF7AE048D",
+   "group": 0,
+   "kind": 359,
+   "name": "EVENT_OBJECTIVE_FINISHED",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x15DF19C7",
+   "group": 0,
+   "kind": 360,
+   "name": "EVENT_HOSTAGE_REGISTRATION",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x2E34B472",
+   "group": 0,
+   "kind": 361,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA3528279",
+   "group": 0,
+   "kind": 362,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x0CBF0A11",
+   "group": 0,
+   "kind": 363,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x779A3F48",
+   "group": 0,
+   "kind": 364,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x3AF1DA4F",
+   "group": 0,
+   "kind": 365,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 1
+  },
+  {
+   "id": "0x7B419572",
+   "group": 0,
+   "kind": 366,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 12
+  },
+  {
+   "id": "0x60CBCDDD",
+   "group": 0,
+   "kind": 367,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 12
+  },
+  {
+   "id": "0xD9FD0488",
+   "group": 0,
+   "kind": 368,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x10F9309A",
+   "group": 0,
+   "kind": 369,
+   "name": "EVENT_CONTENT_REGISTRATION",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": true,
+   "data_size": null
+  },
+  {
+   "id": "0x90C49B4C",
+   "group": 0,
+   "kind": 370,
+   "name": "EVENT_CONTENT_VALIDATION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x58FF10FF",
+   "group": 0,
+   "kind": 371,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA3971281",
+   "group": 0,
+   "kind": 372,
+   "name": "EVENT_BREACH_INTERIOR",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x63FBE022",
+   "group": 0,
+   "kind": 373,
+   "name": "EVENT_BREAKOUT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA07CB93C",
+   "group": 0,
+   "kind": 374,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x4795D732",
+   "group": 0,
+   "kind": 375,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5B50F84E",
+   "group": 0,
+   "kind": 376,
+   "name": "EVENT_SCOPED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8C2C499B",
+   "group": 0,
+   "kind": 377,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE02CC975",
+   "group": 0,
+   "kind": 378,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x22A29658",
+   "group": 0,
+   "kind": 379,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x36D169E2",
+   "group": 0,
+   "kind": 380,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 36
+  },
+  {
+   "id": "0xE175C7F3",
+   "group": 0,
+   "kind": 381,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 12
+  },
+  {
+   "id": "0x9372AAF1",
+   "group": 0,
+   "kind": 382,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xAC1C0965",
+   "group": 0,
+   "kind": 383,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x011FD2CB",
+   "group": 0,
+   "kind": 384,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 72
+  },
+  {
+   "id": "0x497C129A",
+   "group": 0,
+   "kind": 385,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x698750FF",
+   "group": 0,
+   "kind": 386,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x9F07CEF0",
+   "group": 0,
+   "kind": 387,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8DEDEA2A",
+   "group": 0,
+   "kind": 388,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x21487DDA",
+   "group": 0,
+   "kind": 389,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x43C107C8",
+   "group": 0,
+   "kind": 390,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xFB6EEAA5",
+   "group": 0,
+   "kind": 391,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xED94DE91",
+   "group": 0,
+   "kind": 392,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5C646371",
+   "group": 0,
+   "kind": 393,
+   "name": "EVENT_GRAB_LOOT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xB1C22F51",
+   "group": 0,
+   "kind": 394,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x70B577E4",
+   "group": 0,
+   "kind": 395,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE5953DD5",
+   "group": 0,
+   "kind": 396,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8F6E91D9",
+   "group": 0,
+   "kind": 397,
+   "name": "EVENT_ITEM_DROPPED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5CC05A62",
+   "group": 0,
+   "kind": 398,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x17C8F047",
+   "group": 0,
+   "kind": 399,
+   "name": "EVENT_JURISDICTION_CHANGED",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": true,
+   "data_size": 24
+  },
+  {
+   "id": "0x52429FB2",
+   "group": 0,
+   "kind": 400,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x9844723D",
+   "group": 0,
+   "kind": 401,
+   "name": "EVENT_SHOCKING_LOOSE_ANIMAL",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x3FCAF384",
+   "group": 0,
+   "kind": 402,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5ED44289",
+   "group": 0,
+   "kind": 403,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8F24A4D1",
+   "group": 0,
+   "kind": 404,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x96823AFA",
+   "group": 0,
+   "kind": 405,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xAC66FAE3",
+   "group": 0,
+   "kind": 406,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xB3A7BD9B",
+   "group": 0,
+   "kind": 407,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8D395147",
+   "group": 0,
+   "kind": 408,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA6EDAB79",
+   "group": 0,
+   "kind": 409,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xB8D73B57",
+   "group": 0,
+   "kind": 410,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 64
+  },
+  {
+   "id": "0xA1DA51BC",
+   "group": 0,
+   "kind": 411,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 32
+  },
+  {
+   "id": "0x6C7DC087",
+   "group": 0,
+   "kind": 412,
+   "name": "EVENT_ELEVATOR_CALLED",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x9CD18948",
+   "group": 0,
+   "kind": 413,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 36
+  },
+  {
+   "id": "0x2DE8C945",
+   "group": 0,
+   "kind": 414,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": null
+  },
+  {
+   "id": "0x5EEA8E78",
+   "group": 0,
+   "kind": 415,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 28
+  },
+  {
+   "id": "0x049D8C51",
+   "group": 0,
+   "kind": 416,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC1387E18",
+   "group": 0,
+   "kind": 417,
+   "name": "EVENT_INCIDENT_STARTED",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xACF242B7",
+   "group": 0,
+   "kind": 418,
+   "name": "EVENT_INCIDENT_ENDED",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x6E06A321",
+   "group": 0,
+   "kind": 419,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xDB24F0E3",
+   "group": 0,
+   "kind": 420,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1526F18A",
+   "group": 0,
+   "kind": 421,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x38D5C031",
+   "group": 0,
+   "kind": 422,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 32
+  },
+  {
+   "id": "0xC57CC72D",
+   "group": 0,
+   "kind": 423,
+   "name": "EVENT_PED_ARRESTED",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x2008C319",
+   "group": 0,
+   "kind": 424,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 24
+  },
+  {
+   "id": "0x24372C02",
+   "group": 0,
+   "kind": 425,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA43FD9F3",
+   "group": 0,
+   "kind": 426,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x64B61F83",
+   "group": 0,
+   "kind": 427,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE51A3817",
+   "group": 0,
+   "kind": 428,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7356265D",
+   "group": 0,
+   "kind": 429,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": null
+  },
+  {
+   "id": "0xE72CEF20",
+   "group": 0,
+   "kind": 430,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 28
+  },
+  {
+   "id": "0x60BFC3A8",
+   "group": 0,
+   "kind": 431,
+   "name": "EVENT_SHOCKING_BLOCKED_VEHICLE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xDDD1CF6A",
+   "group": 0,
+   "kind": 432,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x56FC0072",
+   "group": 0,
+   "kind": 433,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x0C2CB16B",
+   "group": 0,
+   "kind": 434,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xAC115686",
+   "group": 0,
+   "kind": 435,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5051BB62",
+   "group": 0,
+   "kind": 436,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF09DB975",
+   "group": 0,
+   "kind": 437,
+   "name": "EVENT_RESIST_ARREST",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7A70DFA5",
+   "group": 0,
+   "kind": 438,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 8
+  },
+  {
+   "id": "0x63991843",
+   "group": 0,
+   "kind": 439,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 64
+  },
+  {
+   "id": "0x4C96AF8B",
+   "group": 0,
+   "kind": 440,
+   "name": "EVENT_SHOCKING_STRANGE_VEHICLE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8B67D2D0",
+   "group": 0,
+   "kind": 441,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xEE454E37",
+   "group": 0,
+   "kind": 442,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xB0F3DEC3",
+   "group": 0,
+   "kind": 443,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF4304FD9",
+   "group": 0,
+   "kind": 444,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF8DEC821",
+   "group": 0,
+   "kind": 445,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7D6FD320",
+   "group": 0,
+   "kind": 446,
+   "name": "EVENT_ENTITY_INTERACTION_EVENT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1090653E",
+   "group": 0,
+   "kind": 447,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x64C81C85",
+   "group": 0,
+   "kind": 448,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x6BF3258C",
+   "group": 0,
+   "kind": 449,
+   "name": "EVENT_SHOCKING_DANGEROUS_DRIVER",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xD99972FD",
+   "group": 0,
+   "kind": 450,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x25002A41",
+   "group": 0,
+   "kind": 451,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x54B1F427",
+   "group": 0,
+   "kind": 452,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA06AA928",
+   "group": 0,
+   "kind": 453,
+   "name": "EVENT_WANTED_DISABLED",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x55EC33AB",
+   "group": 0,
+   "kind": 454,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x0D92AADC",
+   "group": 0,
+   "kind": 455,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x676B80F0",
+   "group": 0,
+   "kind": 456,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x74C3A8A2",
+   "group": 0,
+   "kind": 457,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x12BED0FB",
+   "group": 0,
+   "kind": 458,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x40C7F794",
+   "group": 0,
+   "kind": 459,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xEA664B21",
+   "group": 0,
+   "kind": 460,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x3474AEC1",
+   "group": 0,
+   "kind": 461,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF32375B0",
+   "group": 0,
+   "kind": 462,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x3E0FFB38",
+   "group": 0,
+   "kind": 463,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF83FB07D",
+   "group": 0,
+   "kind": 464,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xCFB470F1",
+   "group": 0,
+   "kind": 465,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA8406FEC",
+   "group": 0,
+   "kind": 466,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x04EA8DBE",
+   "group": 0,
+   "kind": 467,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xEE19AC7F",
+   "group": 0,
+   "kind": 468,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC7DCCC1F",
+   "group": 0,
+   "kind": 469,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x63C96667",
+   "group": 0,
+   "kind": 470,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xBA2EAD9B",
+   "group": 0,
+   "kind": 471,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x27CDCBA2",
+   "group": 0,
+   "kind": 472,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA5B05406",
+   "group": 0,
+   "kind": 473,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 28
+  },
+  {
+   "id": "0xEFE76D6C",
+   "group": 0,
+   "kind": 474,
+   "name": "EVENT_IDX_PROFILE",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x03DFFBCB",
+   "group": 0,
+   "kind": 475,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x983452C2",
+   "group": 0,
+   "kind": 476,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x4E0B6561",
+   "group": 0,
+   "kind": 477,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1E4CF187",
+   "group": 0,
+   "kind": 478,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x0D43A7F0",
+   "group": 0,
+   "kind": 479,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x48EF1558",
+   "group": 0,
+   "kind": 480,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xAC47288B",
+   "group": 0,
+   "kind": 481,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5F6EEA13",
+   "group": 0,
+   "kind": 482,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x58D2A915",
+   "group": 0,
+   "kind": 483,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x9DED4893",
+   "group": 0,
+   "kind": 484,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5A920BBE",
+   "group": 0,
+   "kind": 485,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xB8D24740",
+   "group": 0,
+   "kind": 486,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE46465DF",
+   "group": 0,
+   "kind": 487,
+   "name": "EVENT_SHOCKING_PLAYER_DIRTY",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1B595ACD",
+   "group": 0,
+   "kind": 488,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xBFD61720",
+   "group": 0,
+   "kind": 489,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x3F8791D5",
+   "group": 0,
+   "kind": 490,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8F6650A7",
+   "group": 0,
+   "kind": 491,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x6BBC161C",
+   "group": 0,
+   "kind": 492,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF7F1E1F8",
+   "group": 0,
+   "kind": 493,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xD5C18515",
+   "group": 0,
+   "kind": 494,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xCDC9ABF1",
+   "group": 0,
+   "kind": 495,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x4ED5A93F",
+   "group": 0,
+   "kind": 496,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x93759703",
+   "group": 0,
+   "kind": 497,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC094AB61",
+   "group": 0,
+   "kind": 498,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA297E02D",
+   "group": 0,
+   "kind": 499,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA72F7F2D",
+   "group": 0,
+   "kind": 500,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7EF138D9",
+   "group": 0,
+   "kind": 501,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x6C9EC58B",
+   "group": 0,
+   "kind": 502,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x3547742C",
+   "group": 0,
+   "kind": 503,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x16529F96",
+   "group": 0,
+   "kind": 504,
+   "name": "EVENT_SHOCKING_CORPSE_SHOT",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x4DA0D788",
+   "group": 0,
+   "kind": 505,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x839F30DC",
+   "group": 0,
+   "kind": 506,
+   "name": "EVENT_SCRIPT_GUNSHOT",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE53632F9",
+   "group": 0,
+   "kind": 507,
+   "name": "EVENT_VEHICLE_STUCK",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xB84BD81F",
+   "group": 0,
+   "kind": 508,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xB5AF75B9",
+   "group": 0,
+   "kind": 509,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x83F29732",
+   "group": 0,
+   "kind": 510,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x53E4EE60",
+   "group": 0,
+   "kind": 511,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA519F0D8",
+   "group": 0,
+   "kind": 512,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7B47E707",
+   "group": 0,
+   "kind": 513,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC9E0DA23",
+   "group": 0,
+   "kind": 514,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE343E90D",
+   "group": 0,
+   "kind": 515,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 28
+  },
+  {
+   "id": "0x7BD5E3E8",
+   "group": 0,
+   "kind": 516,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x63F18827",
+   "group": 0,
+   "kind": 517,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF4B1B438",
+   "group": 0,
+   "kind": 518,
+   "name": "EVENT_DISCOVERY_TRIGGERED",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": true,
+   "data_size": 12
+  },
+  {
+   "id": "0x145B0AE4",
+   "group": 0,
+   "kind": 519,
+   "name": "EVENT_LOCATION_DISCOVERED",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": true,
+   "data_size": 24
+  },
+  {
+   "id": "0x765E031E",
+   "group": 0,
+   "kind": 520,
+   "name": "EVENT_VEHICLE_RACING",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x2749BC4F",
+   "group": 0,
+   "kind": 521,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x305E63AF",
+   "group": 0,
+   "kind": 522,
+   "name": "EVENT_SKIN_GRASS",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xBFA5A816",
+   "group": 0,
+   "kind": 523,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xFD67E38C",
+   "group": 0,
+   "kind": 524,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 24
+  },
+  {
+   "id": "0x096CDB72",
+   "group": 0,
+   "kind": 525,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x977E1E23",
+   "group": 0,
+   "kind": 526,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x73B7E3A7",
+   "group": 0,
+   "kind": 527,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5001F396",
+   "group": 0,
+   "kind": 528,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC55C6435",
+   "group": 0,
+   "kind": 529,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA42899F1",
+   "group": 0,
+   "kind": 530,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x63C22FA4",
+   "group": 0,
+   "kind": 531,
+   "name": "EVENT_INVESTIGATION_PROGRESS",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xEAFAB2A7",
+   "group": 0,
+   "kind": 532,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5B0E0B5F",
+   "group": 0,
+   "kind": 533,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE2B786D1",
+   "group": 0,
+   "kind": 534,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x37339ADE",
+   "group": 0,
+   "kind": 535,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x46648BE7",
+   "group": 0,
+   "kind": 536,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x20141B3C",
+   "group": 0,
+   "kind": 537,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x94C665A1",
+   "group": 0,
+   "kind": 538,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x74A44E57",
+   "group": 0,
+   "kind": 539,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE2C8B626",
+   "group": 0,
+   "kind": 540,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x33826E84",
+   "group": 0,
+   "kind": 541,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 40
+  },
+  {
+   "id": "0x6BED44FF",
+   "group": 0,
+   "kind": 542,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x26F239C7",
+   "group": 0,
+   "kind": 543,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8E57E7CE",
+   "group": 0,
+   "kind": 544,
+   "name": "EVENT_OBJECT_DROP",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1B5B1337",
+   "group": 0,
+   "kind": 545,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF9B39630",
+   "group": 0,
+   "kind": 546,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x3FA5B274",
+   "group": 0,
+   "kind": 547,
+   "name": "EVENT_SHOCKING_WEAPON_HOLSTERED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x2744B513",
+   "group": 0,
+   "kind": 548,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xADD35FE1",
+   "group": 0,
+   "kind": 549,
+   "name": "EVENT_CLIMB_STARTED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x909E231A",
+   "group": 0,
+   "kind": 550,
+   "name": "EVENT_CLIMB_ENDED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1BD74A45",
+   "group": 0,
+   "kind": 551,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x48A680B5",
+   "group": 0,
+   "kind": 552,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xBB4CE540",
+   "group": 0,
+   "kind": 553,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x912BC317",
+   "group": 0,
+   "kind": 554,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC4BAB389",
+   "group": 0,
+   "kind": 555,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8E931B1C",
+   "group": 0,
+   "kind": 556,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE755A3E2",
+   "group": 0,
+   "kind": 557,
+   "name": "EVENT_EXPLOSION_INSTANCE",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x12479D95",
+   "group": 0,
+   "kind": 558,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x6E578E97",
+   "group": 0,
+   "kind": 559,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x59C60148",
+   "group": 0,
+   "kind": 560,
+   "name": "EVENT_SHOCKING_PLAYER_WHISTLE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xAA32464D",
+   "group": 0,
+   "kind": 561,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 20
+  },
+  {
+   "id": "0x2A849217",
+   "group": 0,
+   "kind": 562,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x017B17E8",
+   "group": 0,
+   "kind": 563,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC3A616B9",
+   "group": 0,
+   "kind": 564,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x4A1218C3",
+   "group": 0,
+   "kind": 565,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF0799441",
+   "group": 0,
+   "kind": 566,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x9C01B8E1",
+   "group": 0,
+   "kind": 567,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x2E7C627D",
+   "group": 0,
+   "kind": 568,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA9CD6C1E",
+   "group": 0,
+   "kind": 569,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 80
+  },
+  {
+   "id": "0xD6FB0C0F",
+   "group": 0,
+   "kind": 570,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xEBF87BE5",
+   "group": 0,
+   "kind": 571,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x307709CB",
+   "group": 0,
+   "kind": 572,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x78619768",
+   "group": 0,
+   "kind": 573,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x73EFB9CC",
+   "group": 0,
+   "kind": 574,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x6FA78D5B",
+   "group": 0,
+   "kind": 575,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x0DFA57C7",
+   "group": 0,
+   "kind": 576,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5E23809A",
+   "group": 0,
+   "kind": 577,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x756D6512",
+   "group": 0,
+   "kind": 578,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x18DD7C0B",
+   "group": 0,
+   "kind": 579,
+   "name": "EVENT_CORPSE_DAMAGED",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xBCBCF948",
+   "group": 0,
+   "kind": 580,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x39786405",
+   "group": 0,
+   "kind": 581,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x762986F3",
+   "group": 0,
+   "kind": 582,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x780FEB9E",
+   "group": 0,
+   "kind": 583,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x49294F3A",
+   "group": 0,
+   "kind": 584,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x12C1232C",
+   "group": 0,
+   "kind": 585,
+   "name": "EVENT_VEHICLE_RACE",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF3327D59",
+   "group": 0,
+   "kind": 586,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1D91129F",
+   "group": 0,
+   "kind": 587,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x76B782A4",
+   "group": 0,
+   "kind": 588,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF2679937",
+   "group": 0,
+   "kind": 589,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xB8630819",
+   "group": 0,
+   "kind": 590,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x05B8BD49",
+   "group": 0,
+   "kind": 591,
+   "name": "EVENT_SECURITY_ALARM",
+   "name_match": "two words",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x3ECC00E6",
+   "group": 0,
+   "kind": 592,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xD11EC0A4",
+   "group": 0,
+   "kind": 593,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x02C36B85",
+   "group": 0,
+   "kind": 594,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xBD087CC5",
+   "group": 0,
+   "kind": 595,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xCFFA467D",
+   "group": 0,
+   "kind": 596,
+   "name": "EVENT_SNAP_GUN",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8679C886",
+   "group": 0,
+   "kind": 597,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7E585C97",
+   "group": 0,
+   "kind": 598,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x74D8C3E4",
+   "group": 0,
+   "kind": 599,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x3CEEC525",
+   "group": 0,
+   "kind": 600,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x18CA89B4",
+   "group": 0,
+   "kind": 601,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7BEA8F83",
+   "group": 0,
+   "kind": 602,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xAB5172AF",
+   "group": 0,
+   "kind": 603,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF1B52BF6",
+   "group": 0,
+   "kind": 604,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8766795C",
+   "group": 0,
+   "kind": 605,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7B2E2F16",
+   "group": 0,
+   "kind": 606,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x98259AE4",
+   "group": 0,
+   "kind": 607,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x51314453",
+   "group": 0,
+   "kind": 608,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xB08824CC",
+   "group": 0,
+   "kind": 609,
+   "name": "EVENT_MEMORY",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xBED4EBAF",
+   "group": 0,
+   "kind": 610,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC2CA5611",
+   "group": 0,
+   "kind": 611,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA1E66399",
+   "group": 0,
+   "kind": 612,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x543529F0",
+   "group": 0,
+   "kind": 613,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xA20D99C3",
+   "group": 0,
+   "kind": 614,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF4765CBF",
+   "group": 0,
+   "kind": 615,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1DD2C213",
+   "group": 0,
+   "kind": 616,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x183BE2B6",
+   "group": 0,
+   "kind": 617,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x9844A6ED",
+   "group": 0,
+   "kind": 618,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": null
+  },
+  {
+   "id": "0x87C3D2B8",
+   "group": 0,
+   "kind": 619,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC6791F88",
+   "group": 0,
+   "kind": 620,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x778CF587",
+   "group": 0,
+   "kind": 621,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE508597B",
+   "group": 0,
+   "kind": 622,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x69992627",
+   "group": 0,
+   "kind": 623,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xBB418E33",
+   "group": 0,
+   "kind": 624,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x55EAFB38",
+   "group": 0,
+   "kind": 625,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x66914BA9",
+   "group": 0,
+   "kind": 626,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC6DECCC0",
+   "group": 0,
+   "kind": 627,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x050F67AB",
+   "group": 0,
+   "kind": 628,
+   "name": "EVENT_ANIMAL_INTERACTION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x4F576AB3",
+   "group": 0,
+   "kind": 629,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x33B43D96",
+   "group": 0,
+   "kind": 630,
+   "name": "EVENT_SHOCKING_PARACHUTE_OVERHEAD",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x95AB62FB",
+   "group": 0,
+   "kind": 631,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x39956AB2",
+   "group": 0,
+   "kind": 632,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1CAE38BC",
+   "group": 0,
+   "kind": 633,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x3777EBF8",
+   "group": 0,
+   "kind": 634,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": null
+  },
+  {
+   "id": "0xA8156A45",
+   "group": 0,
+   "kind": 635,
+   "name": "EVENT_ROPE_BREAK",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8C556B87",
+   "group": 0,
+   "kind": 636,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x00FFFB9C",
+   "group": 0,
+   "kind": 637,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x493950FB",
+   "group": 0,
+   "kind": 638,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x4BB996C6",
+   "group": 0,
+   "kind": 639,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x63F44B94",
+   "group": 0,
+   "kind": 640,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x7D74278A",
+   "group": 0,
+   "kind": 641,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x44B661FE",
+   "group": 0,
+   "kind": 642,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1727972E",
+   "group": 0,
+   "kind": 643,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x9C65CA4F",
+   "group": 0,
+   "kind": 644,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x724EFCAF",
+   "group": 0,
+   "kind": 645,
+   "name": "EVENT_FORKLIFT_INTERACTION",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xE82C6C64",
+   "group": 0,
+   "kind": 646,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xB9058390",
+   "group": 0,
+   "kind": 647,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x28464C6C",
+   "group": 0,
+   "kind": 648,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1DAC8895",
+   "group": 0,
+   "kind": 649,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xEE720342",
+   "group": 0,
+   "kind": 650,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x9240210C",
+   "group": 0,
+   "kind": 651,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF98B9003",
+   "group": 0,
+   "kind": 652,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x81DBB6FB",
+   "group": 0,
+   "kind": 653,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x6BDB59D1",
+   "group": 0,
+   "kind": 654,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x45442EE4",
+   "group": 0,
+   "kind": 655,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xEE5A7689",
+   "group": 0,
+   "kind": 656,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xAAB6D844",
+   "group": 0,
+   "kind": 657,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x835337BC",
+   "group": 0,
+   "kind": 658,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC5C9B046",
+   "group": 0,
+   "kind": 659,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xD9E44586",
+   "group": 0,
+   "kind": 660,
+   "name": "EVENT_SHOCKING_PANIC",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xAF094210",
+   "group": 0,
+   "kind": 661,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xAAB92A05",
+   "group": 0,
+   "kind": 662,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x0704AA90",
+   "group": 0,
+   "kind": 663,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x6F043B43",
+   "group": 0,
+   "kind": 664,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x0001EFF1",
+   "group": 0,
+   "kind": 665,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xF4AA94F4",
+   "group": 0,
+   "kind": 666,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x933B9CEF",
+   "group": 0,
+   "kind": 667,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x47D0EAF7",
+   "group": 0,
+   "kind": 668,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 12
+  },
+  {
+   "id": "0xEA32C4DE",
+   "group": 0,
+   "kind": 669,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 12
+  },
+  {
+   "id": "0xDF401DEC",
+   "group": 0,
+   "kind": 670,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xD09AB753",
+   "group": 0,
+   "kind": 671,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xD4B2A287",
+   "group": 0,
+   "kind": 672,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 12
+  },
+  {
+   "id": "0xBD60F3D7",
+   "group": 0,
+   "kind": 673,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 12
+  },
+  {
+   "id": "0xF82545CD",
+   "group": 0,
+   "kind": 674,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x8B0EFF64",
+   "group": 0,
+   "kind": 675,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xD94E3A7C",
+   "group": 0,
+   "kind": 676,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x20E9F7FE",
+   "group": 0,
+   "kind": 677,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x2C45B3DD",
+   "group": 0,
+   "kind": 678,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x23B526C7",
+   "group": 0,
+   "kind": 679,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xDA36332E",
+   "group": 0,
+   "kind": 680,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x205A2CCF",
+   "group": 0,
+   "kind": 681,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x4CB002E0",
+   "group": 0,
+   "kind": 682,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x5D040F2D",
+   "group": 0,
+   "kind": 683,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x3F238D88",
+   "group": 0,
+   "kind": 684,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC7EC0F29",
+   "group": 0,
+   "kind": 685,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x6878DFB1",
+   "group": 0,
+   "kind": 686,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x269FE7AD",
+   "group": 0,
+   "kind": 687,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x1677AFF1",
+   "group": 0,
+   "kind": 688,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x766FC191",
+   "group": 0,
+   "kind": 689,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xADAFC0C2",
+   "group": 0,
+   "kind": 690,
+   "name": "EVENT_SHOCKING_LIGHT_BROKEN",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x28FF617D",
+   "group": 0,
+   "kind": 691,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xD35C85E8",
+   "group": 0,
+   "kind": 692,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x714E0F47",
+   "group": 0,
+   "kind": 693,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xDF4E12D8",
+   "group": 0,
+   "kind": 694,
+   "name": "EVENT_FLARE",
+   "name_match": "phrase",
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x2D135734",
+   "group": 0,
+   "kind": 695,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xAD911590",
+   "group": 0,
+   "kind": 696,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x975E6229",
+   "group": 0,
+   "kind": 697,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC98C79C2",
+   "group": 0,
+   "kind": 698,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0xC6BDA920",
+   "group": 0,
+   "kind": 699,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x76E60211",
+   "group": 0,
+   "kind": 700,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": false,
+   "data_size": null
+  },
+  {
+   "id": "0x46EF6BF4",
+   "group": 4,
+   "kind": null,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 432
+  },
+  {
+   "id": "0x484F7D53",
+   "group": 4,
+   "kind": null,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 432
+  },
+  {
+   "id": "0x4BE1E104",
+   "group": 4,
+   "kind": null,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 432
+  },
+  {
+   "id": "0x6180566C",
+   "group": 4,
+   "kind": null,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 432
+  },
+  {
+   "id": "0x785F275B",
+   "group": 4,
+   "kind": null,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 432
+  },
+  {
+   "id": "0x8E73BF7C",
+   "group": 4,
+   "kind": null,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 432
+  },
+  {
+   "id": "0xF1552858",
+   "group": 4,
+   "kind": null,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 432
+  },
+  {
+   "id": "0xB9E43EC4",
+   "group": 5,
+   "kind": null,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 8
+  },
+  {
+   "id": "0x77189B7D",
+   "group": 8,
+   "kind": null,
+   "name": null,
+   "name_match": null,
+   "same_hash": [],
+   "seen": true,
+   "data_size": 8
+  }
+ ]
+}

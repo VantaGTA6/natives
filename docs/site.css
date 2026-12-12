@@ -56,3 +56,24 @@ th,td,dd,dt{min-width:0}
 .dot{flex:0 0 auto;font:11px var(--mono);color:var(--ok);letter-spacing:2px}
 .noteok{margin-top:18px;padding:12px 14px;border:1px solid rgba(63,185,80,.35);background:rgba(63,185,80,.07);border-radius:10px;color:var(--ok);font-size:13px}
 h3{font-size:14px;margin:22px 0 8px;color:var(--fg)}
+
+/* source tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{background:var(--bg);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:12px system-ui;cursor:pointer}
+.tabs button:hover{color:var(--fg)}
+.tabs button.on{color:var(--fg);border-color:var(--accent);background:rgba(110,168,254,.12)}
+
+/* ragetools section and type tables */
+h3.src{border-top:1px solid var(--line);padding-top:18px;margin-top:26px}
+.srcmeta{font:11px var(--mono);color:var(--muted);font-weight:400;margin-left:6px}
+h4{font-size:13px;margin:16px 0 6px;color:var(--muted)}
+dd.txt{font:13px/1.5 system-ui;word-break:normal}
+.prose{white-space:pre-wrap;font-size:13px;color:var(--fg);margin:8px 0}
+.params{margin:0;padding-left:18px;font-size:13px}
+.params li{margin:3px 0}
+code{font:12px var(--mono)}
+.muted{color:var(--muted)}
+a{color:var(--accent)}
+table{border-collapse:collapse;width:100%;font:12px var(--mono);margin-top:10px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-all}
+th{color:var(--muted);font-weight:500}

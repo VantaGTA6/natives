@@ -13,7 +13,16 @@ DATA = ROOT / "data" / "vise-1.0.2.1.json"
 SIGS = ROOT / "data" / "vise-signatures-1.0.2.1.json"
 XCHK = ROOT / "data" / "xcheck-scripthook-1794606036.json"
 DISC = ROOT / "data" / "vise-discovered-1.0.2.1.json"
+RT_NAT = ROOT / "data" / "ragetools-natives-a8b3491.json"
+RT_ENUM = ROOT / "data" / "ragetools-enums-b930-a8b3491.json"
+RT_STRUCT = ROOT / "data" / "ragetools-structs-b930-a8b3491.json"
+RT_EVENT = ROOT / "data" / "ragetools-game-events-b930-a8b3491.json"
 OUT = ROOT / "docs" / "data.js"
+OUT_ENUMS = ROOT / "docs" / "enums.js"
+OUT_STRUCTS = ROOT / "docs" / "structs.js"
+OUT_EVENTS = ROOT / "docs" / "events.js"
+RT_BUILD = "xboxsx-930"
+JOAAT_RE = re.compile(r"^0x[0-9A-F]{8}$")
 
 NAME_RE = re.compile(r"^[A-Z][A-Z0-9_]*::[A-Z0-9_]+$")
 HASH_RE = re.compile(r"^0x[0-9A-F]{16}$")
@@ -99,6 +108,71 @@ def load_discovered(catalog_hashes):
     return out, hashlib.sha256(raw).hexdigest().upper()[:16]
 
 
+def load_ragetools_natives(catalog):
+    """ragetools/vi-natives natives.json: {NAMESPACE: {hash: native}}, joined by hash only."""
+    raw = RT_NAT.read_bytes()
+    doc = json.loads(raw.decode("utf-8"))
+    out = {}
+    for ns, group in doc.items():
+        for h, t in group.items():
+            if not HASH_RE.match(h):
+                fail("ragetools: invalid hash " + h)
+            if h.upper() not in catalog:
+                fail("ragetools: native outside the catalog: " + h)
+            if h.upper() in out:
+                fail("ragetools: duplicate hash " + h)
+            out[h.upper()] = (ns, t)
+    return out, hashlib.sha256(raw).hexdigest().upper()[:16]
+
+
+def load_ragetools_types():
+    enums = json.loads(RT_ENUM.read_bytes().decode("utf-8"))
+    structs = json.loads(RT_STRUCT.read_bytes().decode("utf-8"))
+    events = json.loads(RT_EVENT.read_bytes().decode("utf-8"))
+    for name, d in (("enums", enums), ("structs", structs), ("game-events", events)):
+        if d.get("build") != RT_BUILD:
+            fail("ragetools %s: unexpected build %s" % (name, d.get("build")))
+    for h in list(enums["enums"]) + list(structs["structs"]):
+        if not JOAAT_RE.match(h):
+            fail("ragetools: invalid type hash " + h)
+    return enums, structs, events
+
+
+def rt_item(ns, t, catalog_name):
+    """The ragetools reading of one native, kept apart from the VISE fields."""
+    r = {"c": t.get("confidence") or "", "r": t.get("return_type") or "",
+         "p": [[q["type"], q["name"]] + ([q["description"]] if q.get("description") else []) for q in t.get("params") or []]}
+    full = ns + "::" + t["name"]
+    if full != catalog_name:
+        r["n"] = full
+    if t.get("aliases"):
+        r["al"] = t["aliases"]
+    for key, short in (("description", "d"), ("return_description", "rd"), ("examples", "ex")):
+        if t.get(key):
+            r[short] = t[key]
+    res = t.get("research") or {}
+    for key, short in (("rva", "v"), ("calls", "k"), ("arg_cells", "ac"), ("return_cells", "rc"), ("evidence", "e"),
+                       ("estimate", "es"), ("estimate_confidence", "esc"), ("estimate_evidence", "ese")):
+        if res.get(key) not in (None, ""):
+            r[short] = res[key]
+    return r
+
+
+def vise_shape(s):
+    """(argument types or None, arity, returns a value) of a VISE signature entry."""
+    sig = s.get("sig")
+    if sig and "(" in sig:
+        inside = sig[sig.find("(") + 1:sig.rfind(")")]
+        ret = sig.split("->", 1)[1].strip() if "->" in sig else ""
+        types = []
+        for arg in [a.strip() for a in inside.split(",") if a.strip()]:
+            m = re.fullmatch(r"(.*?)\s*([A-Za-z_]\w*)", arg)
+            types.append((m.group(1) if m and m.group(1) else arg).replace(" ", ""))
+        return types, len(types), ret.lower() not in ("", "void"), ret
+    args, _, ret = (s.get("compact") or "").partition("->")
+    return None, len([a for a in args.split(",") if a.strip()]), ret.strip() != "", None
+
+
 def cells(sig):
     """Cell count a logical signature occupies, for cross-checking."""
     if not sig or "(" not in sig:
@@ -117,6 +191,10 @@ def main():
     sigs, sig_digest = load_signatures(hashes)
     xc, xc_digest = load_xcheck(hashes)
     disc, disc_digest = load_discovered(hashes)
+    rt, rt_digest = load_ragetools_natives(hashes)
+    enums, structs, events = load_ragetools_types()
+    st = {k: 0 for k in ("name_same", "name_diff", "rva_same", "rva_diff", "arity_agree", "arity_differ",
+                         "ret_agree", "ret_differ", "types_agree", "types_differ")}
 
     payload = []
     agree = differ = 0
@@ -159,6 +237,22 @@ def main():
                     else:
                         differ += 1
 
+        if h in rt:
+            ns, t = rt[h]
+            r = rt_item(ns, t, n["name"])
+            item["rt"] = r
+            st["name_diff" if "n" in r else "name_same"] += 1
+            if "v" in r:
+                st["rva_same" if r["v"].upper() == n["rva"].upper() else "rva_diff"] += 1
+            if s:
+                types, arity, has_ret, ret = vise_shape(s)
+                st["arity_agree" if arity == len(r["p"]) else "arity_differ"] += 1
+                st["ret_agree" if has_ret == (r["r"].lower() != "void") else "ret_differ"] += 1
+                if types is not None and arity == len(r["p"]):
+                    same = [x.lower() for x in types] == [q[0].replace(" ", "").lower() for q in r["p"]] \
+                        and ret.lower() == r["r"].lower()
+                    st["types_agree" if same else "types_differ"] += 1
+
         payload.append(item)
 
     body = {
@@ -167,10 +261,21 @@ def main():
         "sigsha": sig_digest,
         "xsha": xc_digest,
         "dsha": disc_digest,
+        "rtsha": rt_digest,
+        "rtbuild": RT_BUILD,
         "natives": payload,
     }
     txt = "window.VANTA_DATA = " + json.dumps(body, ensure_ascii=False, separators=(",", ":")) + ";\n"
-    OUT.write_text(txt, encoding="utf-8")
+    OUT.write_text(txt, encoding="utf-8", newline="\n")
+
+    write_js(OUT_ENUMS, "VANTA_ENUMS", {"build": enums["build"], "enums": [
+        [h, e["name"], [[v["name"], v["hash"], v["value"]] for v in e["values"]]]
+        for h, e in sorted(enums["enums"].items())]})
+    write_js(OUT_STRUCTS, "VANTA_STRUCTS", {"build": structs["build"], "structs": [
+        [h, x["name"], x["size"], x["align"], x["base"],
+         [[f["name"], f["hash"], f["offset"], f["size"], f["align"], f["type"], f["kind"], f["subtype"]] for f in x["fields"]]]
+        for h, x in sorted(structs["structs"].items())]})
+    write_js(OUT_EVENTS, "VANTA_EVENTS", {"build": events["build"], "notes": events.get("notes") or {}, "events": events["events"]})
 
     ns = {n["name"].split("::")[0] for n in natives}
     with_sig = sum(1 for p in payload if "sig" in p or "sigc" in p)
@@ -180,7 +285,18 @@ def main():
     print("natives with signature: %d/%d (%.1f%%)" % (with_sig, len(natives), 100.0 * with_sig / len(natives)))
     if agree + differ:
         print("cross-check: %d agree / %d differ (%.1f%% cell agreement)" % (agree, differ, 100.0 * agree / (agree + differ)))
-    print("generated: docs/data.js (%.1f KB)" % (OUT.stat().st_size / 1024))
+    print("ragetools: %d natives | names %d same / %d differ | rva %d same / %d differ" %
+          (len(rt), st["name_same"], st["name_diff"], st["rva_same"], st["rva_diff"]))
+    print("ragetools vs VISE signatures: arity %d agree / %d differ | returns value %d agree / %d differ | full types %d agree / %d differ" %
+          (st["arity_agree"], st["arity_differ"], st["ret_agree"], st["ret_differ"], st["types_agree"], st["types_differ"]))
+    print("ragetools types: %d enums | %d structs | %d game events" % (len(enums["enums"]), len(structs["structs"]), len(events["events"])))
+    for f in (OUT, OUT_ENUMS, OUT_STRUCTS, OUT_EVENTS):
+        print("generated: docs/%s (%.1f KB)" % (f.name, f.stat().st_size / 1024))
+
+
+def write_js(path, var, body):
+    txt = "window.%s = " % var + json.dumps(body, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    path.write_text(txt, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

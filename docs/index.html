@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +12,12 @@
     <strong>Vanta Natives</strong>
     <span class="build" id="build">GTA VI</span>
   </div>
+  <nav class="tabs" id="tabs">
+    <button type="button" data-kind="natives" class="on">Natives</button>
+    <button type="button" data-kind="enums">Enums</button>
+    <button type="button" data-kind="structs">Structs</button>
+    <button type="button" data-kind="events">Game events</button>
+  </nav>
   <div class="counts" id="counts"></div>
 </header>
 
@@ -28,9 +34,12 @@
   <section class="panel detail-panel" id="detail">
     <div class="empty">
       <h2>Select a native</h2>
-      <p>Natives with canonical name, 64-bit hash and handler RVA.</p>
-      <p class="warn">Parameter signatures do not exist for this build yet.</p>
-      <p class="warn">The catalog does not invent types: parameters are listed as undocumented.</p>
+      <p>Natives with canonical name, 64-bit hash and handler RVA (VISE), a signature where VISE documents one,
+        and, as separate sources, the ScriptHook VI cross-check and the ragetools/vi-natives reading
+        (parameter names and types, descriptions, research).</p>
+      <p>Enums, structs and game events come from ragetools/vi-natives and load when you open their tab.</p>
+      <p class="warn">Sources are shown side by side and never merged: where they disagree, both readings stay visible.</p>
+      <p class="warn">The catalog does not invent types: what no source documents is listed as undocumented.</p>
     </div>
   </section>
 </main>

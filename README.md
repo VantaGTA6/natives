@@ -24,8 +24,10 @@ against an independent NativeDB for the same executable.
 | `data/vise-signatures-1.0.2.1.json` | signatures transcribed from VISE disassembly docs |
 | `data/vise-discovered-1.0.2.1.json` | 538 deep-RE entries: extra arity evidence and proposed names |
 | `data/xcheck-scripthook-1794606036.json` | independent NativeDB (ScriptHook VI, CC BY 4.0), same build |
+| `data/ragetools-natives-a8b3491.json` | ragetools/vi-natives `natives.json`: names, aliases, parameter names and types, descriptions, research |
+| `data/ragetools-{enums,structs,game-events}-b930-a8b3491.json` | ragetools/vi-natives parser enums, structs and game events, same build |
 | `schema/catalog.schema.json` | JSON Schema for the catalog |
-| `docs/` | static browsable site (search, namespace filter, signature view) |
+| `docs/` | static browsable site (natives, enums, structs, game events) |
 | `tools/build.py` | validates the data, joins every source by hash, generates `docs/data.js` |
 | `tools/validate.py` | checks invariants, provenance and that nothing was invented |
 
@@ -68,9 +70,39 @@ to cells and reports whether the two agree.
 Where both sources describe the same native, **68.5% agree on the cell count** (721 of 1,053).
 Disagreements are shown on the site instead of being hidden.
 
+## ragetools/vi-natives
+
+[ragetools/vi-natives](https://github.com/ragetools/vi-natives) (commit `a8b3491`, build `xboxsx-930`)
+is joined by hash and shown on the site as its own section, next to the VISE fields, never merged
+into them. It adds:
+
+- **Parameter names and types for all 6,829 natives**, including the 4,339 VISE has no signature
+  for: 4,153 of those have at least one concrete type, 841 have named parameters. Its `confidence`
+  is shown with each entry; many are estimates (`rage.tools estimate low`, `...-medium`).
+- **Documentation:** 237 descriptions, 220 with parameter descriptions, 186 with examples, aliases
+  for 2,659 natives, and research data (script call counts, argument and return cells, evidence).
+- **3,759 enums** (856 named, 49,127 values), **19,656 structs** (5,026 named, 79,222 fields) and
+  **710 game events** from the game's parser data. They load on demand in their own tabs.
+
+Agreement with VISE, computed by `tools/build.py`:
+
+| Check | Agree | Differ |
+|---|---:|---:|
+| Hash coverage | 6,829 of 6,829 | 0 |
+| Handler RVA | 6,829 | 0 |
+| Name | 6,822 | 7 |
+| Arity, where VISE has a signature | 2,490 | 0 |
+| Returns a value or void | 2,490 | 0 |
+| Full types, where VISE has a full signature | 1,053 | 0 |
+
+These are **not independent confirmations**. VISE declares ragetools/vi-natives as a source of its
+catalog, so full agreement is expected: it shows the two stayed consistent, not that either is right.
+The 7 different names are recent ragetools renames (for example `PED::SET_PED_ALERTNESS` is
+`_SET_PED_ARMOUR_TYPE` there). The site shows both names and prefers neither.
+
 ## Known limits
 
-- **Partial signatures.** 4,339 natives still have no documented signature.
+- **Partial signatures.** 4,339 natives still have no VISE signature. ragetools lists types for them, often estimated, shown as its own reading.
 - **Signatures are inferred.** They come from disassembly evidence; the confidence field
   says how strong that evidence is (`verified-high`, `corroborated`, `...-medium`, `...-low`).
 - **Sources disagree sometimes.** When VISE and ScriptHook VI differ, both readings are shown
@@ -82,7 +114,9 @@ Disagreements are shown on the site instead of being hidden.
 
 The catalog, the signatures and the deep-RE entries come from
 [VISE](https://github.com/letilav0/VISE) (MIT). The cross-check data comes from
-[ScriptHook VI](https://github.com/modpapi/scripthook-vi) (CC BY 4.0). See `NOTICE.md`.
+[ScriptHook VI](https://github.com/modpapi/scripthook-vi) (CC BY 4.0). Extra names, parameters,
+enums, structs and game events come from [ragetools/vi-natives](https://github.com/ragetools/vi-natives),
+reused with permission. See `NOTICE.md`.
 No leaked build, proprietary dump or protection-circumvention material was used to produce
 this repository.
 
