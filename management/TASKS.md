@@ -10,7 +10,7 @@ Handoffs: `management/handoffs/<TASK-ID>.md` on the task branch (`management/HAN
 ## Phase 0 — Foundation
 
 ### T-001 Management structure and doc fixes
-- **Owner:** Manager · **Branch:** `docs/phase0-foundation` · **State:** review
+- **Owner:** Manager · **Branch:** `docs/phase0-foundation` (merged, `4fce3b2`) · **State:** done
 - **Files:** `AGENTS.md`, `CLAUDE.md`, `management/**`, `docs/MOD-CONTRACT.md`, `docs/MODDING-NOTES.md`,
   `research/RUNTIME-LEDGER.md`, `research/survival-systems.md`, `probes/README.md`,
   `probes/vehicle-targeting-1.0.2.1.md`, `mods/vehicle-access/README.md`, `README.md`, `.gitignore`,
@@ -22,7 +22,16 @@ Handoffs: `management/handoffs/<TASK-ID>.md` on the task branch (`management/HAN
   owner, how to reproduce the unlock test, next step" from these files alone.
 - **Depends on:** —
 - **Notes:** independent review (ChatGPT) requested six fixes, all applied; handoff in
-  `management/handoffs/T-001.md`. Commit waits for the owner's authorization.
+  `management/handoffs/T-001.md`. Merged and pushed with the owner's authorization.
+
+### T-002 CI: vendored catalog hash differs on Linux
+- **Owner:** Manager · **Branch:** `fix/ci-line-endings` · **State:** review
+- **Files:** `.gitattributes`, `data/vise-1.0.2.1.json` (line endings only), `management/**`
+- **Acceptance:** the stored blob of every `data/*.json` matches the sha256 recorded in `NOTICE.md`;
+  build, validate and the `docs/data.js` drift check pass in a clean clone without line-ending
+  conversion; the GitHub `validate` workflow passes on `main`.
+- **Notes:** CI had failed since at least `9b4ef45`: the catalog was stored with LF while its
+  recorded hash is of the upstream CRLF file; Windows checkouts converted it back and hid the error.
 
 ## Phase 1 — Runtime baseline (VISE 0.4.0 migration)
 
@@ -91,7 +100,7 @@ Handoffs: `management/handoffs/<TASK-ID>.md` on the task branch (`management/HAN
 - **Depends on:** T-104
 
 ### T-204 Public-repo hygiene in code comments
-- **Owner:** Manager · **Branch:** `docs/phase0-foundation` · **State:** review (folded into T-001)
+- **Owner:** Manager · **Branch:** `docs/phase0-foundation` · **State:** done (folded into T-001)
 - **Files:** `mods/vehicle-access/vehicle-access.luau`
 - **Acceptance:** comments credit the zombie mod's author without pointing to private revision
   internals (D-005); no behaviour change.
