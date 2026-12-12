@@ -1,0 +1,58 @@
+# Vehicle targeting — build 1.0.2.1
+
+## Runtime observation (Vehicle Access v0.14.1)
+
+2026-12-11: player on foot next to a parked car with the original game prompt `QUEBRAR JANELA` visible. Player coordinates (-2383.47, -5847.80, 3.89); density override disabled. Four manually triggered read-only queries of `VEHICLE::GET_CLOSEST_VEHICLE` (`v3,f32,u64,i32->h`, model hash 0):
+
+| Radius | Flags | Result |
+|---|---|---|
+| 20 m | 70 | null |
+| 20 m | 0 | null |
+| 80 m | 70 | existing vehicle, 54.36 m away |
+| 80 m | 0 | null |
+
+Evidence: user screenshot and VISE console notices. The nearby car was not returned; the native is not suitable for this interaction with these arguments. This does not establish that all local targeting is impossible or that the native is universally broken.
+
+## Next experiment (v0.14.2)
+
+`PED::GET_VEHICLE_PED_IS_ENTERING`, hash `0x27C85A0306D96E51`, RVA `0x04BF4FC0`. Local VISE name/hash/RVA match https://gta6.gg/natives/0x27C85A0306D96E51/ which reports Ped + BOOL -> Vehicle based on static game-code analysis. Candidate compact signature `h,b->h`; BOOL semantics unknown. Runtime result pending. One manual NUMPAD4 attempt per script load, false argument, read-only; no automatic retry. Use offline throwaway save. Do not promote to verified until runtime behavior is observed.
+
+### Runtime result — v0.14.2
+
+User test confirmed `[vehicle-access] ENTER HIT distance=1.50m` after `ENTER BEGIN h,b->h false`; the same log was independently read from the local VISE log and Larp PID 6512 was responding. This confirms an existing entity was returned in the tested entry context. Entity type and ability to unlock are tested separately; idle proximity, BOOL true, and other vehicle models remain unverified.
+
+### v0.14.3 — door unlock experiment
+
+NUMPAD4: one manually triggered call with the same signature and false; require existing entity of vehicle type and distance <= 4m before calling `SET_VEHICLE_DOORS_LOCKED(h, 1)`. No hotwire, health or other setter. A successful setter return does not prove door behavior. Verify visually whether the locked car becomes enterable without breaking the window. NUMPAD8 no longer triggers Vehicle Access, avoiding conflict with Super Powers.
+
+### v0.14.5 — positive unlock result (2026-12-11)
+
+User reports that unlocking worked. Local VISE log independently confirms first attempt returned NULL (no write), followed by a second manual attempt during entry with vehicle type/existence checks passing, distance 1.55 m, and `UNLOCK SETTER RETURNED`. Larp PID 6512 remained responding. The visual outcome is user-reported, not independently captured. This validates contextual detection + door-unlock in one tested scenario; idle proximity and broader vehicle coverage remain unverified. Top-row 4 works. No hotwire or health changes were made by this test.
+
+### Raycast v0.1 / v0.2
+
+v0.1 user log: async LOS probe returned id 49668 (flags 2, options 7); first result query after ~0.10s returned 0. This is an invalid result handle, not evidence of a ray miss. Hypothesis: handle lifetime or script context differs across callbacks. v0.2 tests synchronous LOS (`0x5CE1AA79C886F927`) and one result read in same callback, keeping flags and output buffers unchanged. References: https://gta6.gg/natives/0x5CE1AA79C886F927/ ; https://gta6.gg/natives/0xAEF704E212175383/ ; https://hexm.net/gta6-nativedb/shapetest/ ; https://github.com/letilav0/VISE/blob/main/docs/luau-cookbook.md . No setters; runtime outcome pending.
+
+### Raycast v0.2 — crash (2026-12-11)
+
+User observed `RAY START OK id=70438`, followed by `RAY RESULT ERROR vise.native.call failed: internal` and reported the game crashed. The synchronous start returned a value but neither its validity nor the output ABI is established. The exact faulting instruction is unknown; do not infer the root cause. Removed `vehicle-raycast.luau` from the active scripts root to `scripts/.disabled/vehicle-raycast.luau`; source retained in probes. Vehicle Access v0.14.5 unchanged. No further runtime raycast trials until the result marshaling and native context have been inspected statically.
+
+### Kali Zombies audit and independent follow-up
+
+Source: https://github.com/VantaGTA6/zombies/blob/1d2d50aac0c602ba54c0080dbae12fd96ae3237c/zombies.luau (lines 35–61, 160–208, 358–367, 423–453). The source attributes the managed entity array layout to VISE/Kerosene. `PED::GET_PED_NEARBY_VEHICLES` hash `0x05DEF27D30079634`, RVA `0x04BCB6A0`, candidate `h,buf->`; output pointer to array, count at +0x10, 16-byte handles beginning +0x28. Independent read-only probe `vehicle-nearby.luau` on top-row 2, one manual attempt. Runtime validation pending. No zombie code installed and no deletion performed.
+
+Vehicle Access v0.14.6: top-row 7 toggles traffic generation policy (general/random/roads=0, parked=1), no pedestrian override. Road hash `0x48E24B3273B0167D` corroborated by local signature catalog. No active vehicle sweep yet: existing occupied cars may persist. Kali's code intentionally preserves trains, mission entities and nearby visible traffic, and is not proof of universal zero traffic. Do not enable both density controllers together. No upstream license file was present at the audited commit; implementation independently written from observed ABI and behavior, credited above; no publication.
+
+### Nearby array positive result and traffic override limitation
+
+User test: `NEARBY COUNT 16`, `DONE valid=10 nearest=2.87m`, with four valid vehicles within 10m. This confirms `PED::GET_PED_NEARBY_VEHICLES` and the managed array decoding in the tested context. Traffic override returned all four setters successfully, but user screenshots and observation show vehicles still circulating. New probe `vehicle-traffic-sweep.luau`: top-row 2 classifies only; 8 requests deletion of one eligible ambient occupied vehicle 3–45m away, with exclusions for player/entry vehicle, trains, empty cars, and unknown/non-ambient occupants. No direct ped deletion, no automatic removal, and deferred existence verification. New classification and deletion behavior not yet validated. Existing vehicle access unlock behavior retained.
+
+### Persistent spawn cap experiment (v0.14.8)
+
+v0.14.7 automatic deletion works (30 confirmed removals in local logs), but ambient vehicles continue appearing. VISE `docs/re-deep/ped-spawning-population-1.0.2.1.md` section 3.3 identifies `VEHICLE::SET_AMBIENT_VEHICLE_RANGE_MULTIPLIER_THIS_FRAME` (`0xFA3FF61B2CBDA50C`, f32) as a misnamed persistent random density cap setter, distinct from the parked cap. Paired `_CLEAR_AMBIENT_VEHICLE_RANGE_MULTIPLIER` (`0x3210EACB106ACAB4`, no args) restores 1.0. Top-row 1 toggles this experimental cap at zero, pauses automatic deletion and per-frame density overrides, and leaves parked cap untouched. Top-row 7 also exits cap test before toggling normal suppression. Reset before hot-reload or restart game if needed. Test in offline disposable save; runtime outcome unverified. VISE also documents `POPULATION::DISABLE_AMBIENT_ROAD_POPULATION` (two bools; script-thread-specific), with matching enable native; semantics of arguments not yet established. Avoid guessing. General per-frame multiplier affects both parked and random density, so parked=1 after general=0 is not proof parked spawn is preserved.
+
+### Road population disable experiment (v0.14.9)
+
+v0.14.8 persistent random density cap alone did not prevent user-observed traffic. User confirmed CAP TEST OFF and reset before upgrade. VISE source commit b76f6f2a453f370260f043af51156bcf8b14eb5f, docs/re-deep/zones-pathfind-scripts-1.0.2.1.md lines 155-157, identifies the two boolean arguments of POPULATION::DISABLE_AMBIENT_ROAD_POPULATION as bDisableVehicles and bDisablePeds. Top-row 1 now toggles a single call with true,false, paired with ENABLE_AMBIENT_ROAD_POPULATION on exit. Both frame overrides and automatic deletion are paused during this experiment. The call is scoped to an active scrThread; persistent global suppression and restoration across thread changes remain unverified. No population clear or other new calls in this experiment. Test in disposable save; if restoration fails, restart game.
+
+Publication audit: failed raycast source retained as vehicle-raycast.luau.disabled, not a runnable probe. Road disable remains experimental; do not interpret successful setter return as a spawn-block guarantee.

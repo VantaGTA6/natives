@@ -1,56 +1,82 @@
 # Vanta Vehicle Access
 
-Phase 1 of the survival stack: empty the streets, then make every car enterable and serviceable.
+Phase 1 of the survival stack: make a vehicle findable, enterable and serviceable.
+
+> **Status:** the mod moved past this README's original design twice. Traffic clearing turned
+> out to remove the very vehicles it was meant to unlock, and the "nearest car" search turned
+> out not to work on this build. Both were measured in game, not guessed. The experiment log
+> with dates, evidence and open questions lives in
+> [`probes/vehicle-targeting-1.0.2.1.md`](../../probes/vehicle-targeting-1.0.2.1.md); this page
+> describes what the mod does today.
+
+## Keys
+
+Key space is shared with `super_powers.luau`. A key can only belong to one script.
 
 | Key | Action |
 |---|---|
-| NUMPAD7 | toggle the traffic-density system (streets and parked cars) |
-| NUMPAD8 | unlock the car you are in, or the nearest one if you are on foot, and report its condition |
-| NUMPAD9 | damage that car on purpose: engine, body, one burst tyre |
-| NUMPAD6 | repair it |
-| NUMPAD4 | unlock every car on the block |
+| **1** | experimental road-population disable/enable; pauses automatic sweep and frame overrides |
+| **2** | read-only nearby vehicle classification |
+| **3** | inspect VISE API |
+| **4** | one-shot unlock of the vehicle being entered (within 4 m); retry on NULL |
+| **6** | repair current vehicle (legacy proximity fallback is unreliable) |
+| **7** | toggle frame density overrides and automatic NPC vehicle removal |
+| **8** | manually remove one eligible occupied NPC vehicle |
+| **9** | damage current vehicle (legacy proximity fallback is unreliable) |
 
-The target is resolved the same way for every key: the car the player is sitting in wins,
-otherwise `VEHICLE::GET_CLOSEST_VEHICLE` answers for a 10 m radius around the player. Being on
-foot is the normal case for wanting a car, so requiring the player to already be inside one was
-a pointless restriction.
+All keys are the normal top-row digits, not the numpad. Use a disposable offline save.
 
-Feedback is a `vise.gameui.notice` toast. The VISE overlay `draw_text` path renders nothing on
-this install, and `GameUI.hint` draws its own W/S/E/D navigation footer that captures the
-keyboard, which broke steering mid-drive. A notice is passive: it appears, expires, never takes
-input.
+## How the target vehicle is found
 
-Bare function keys (F7/F8) were the first binding and were abandoned: `vise.input` only observes
-keys, it cannot swallow them, so every press also reached the game (F8 moved the clock from
-08:43 to 10:49). `MenuBridge.bind_key` chords do not block it either. Numpad keys are used
-because nothing in the game listens to them.
+Two different problems, two different answers.
+
+**The car you are entering (top-row 4).** `PED::GET_VEHICLE_PED_IS_ENTERING` (`h,b->h`) returns
+the vehicle when the player is in the entry animation. This is the working path. It was found by
+searching the 1.0.2.1 catalog by name and hash: the previously used
+`PED::GET_VEHICLE_PED_IS_TRYING_TO_ENTER` **does not exist in this build**, and calling it with
+invented signatures raised `EXCEPTION_ACCESS_VIOLATION` inside the VISE trampoline and froze the
+game. The signature for `ENTERING` is still a candidate from third-party static analysis, not
+from VISE; it works in the tested context and nothing more is claimed.
+
+**The car you are sitting in.** `PED::GET_VEHICLE_PED_IS_USING` (`h,b->h`) is confirmed in game
+and used for the damage and repair keys.
+
+**The car nearest to you on foot.** GET_CLOSEST_VEHICLE failed at 20 m and returned a distant
+vehicle (54.36 m) at 80 m with flags 70. The newer PED::GET_PED_NEARBY_VEHICLES (h,buf->)
+successfully enumerated 10 valid vehicles, nearest 2.87 m, without attempting entry. This is
+used by the traffic sweep; proximity-only unlocking is not integrated yet.
+
+## Traffic modes (v0.14.9)
+
+Key 7 enables per-frame density overrides and one eligible occupied NPC vehicle removal per
+second, at 3-45 m. Filters exclude empty vehicles, the player/entry vehicle, trains and
+unrecognized/non-ambient occupants. These filters are not a guarantee against all mission
+or scripted edge cases. The user's tests confirmed actual removals, but vehicles still spawn.
+The setting persists; defaults OFF for new installs. Key 8 performs one manual removal.
+
+Key 1 is an **unvalidated experiment**: one call to road population disable with vehicle=true,
+pedestrian=false, followed by the matching enable call on exit. While active, automatic removal
+and frame density overrides are paused. Press 1 again before reloading; restart the game if
+restoration fails. Do not run alongside the Zombies density controller.
 
 ## What is signed, what is measured
 
-**Density is signed.** All three multipliers have a compact ABI string and apply per frame, so
-they are called on every tick:
+**Density overrides are signed, but insufficient to stop spawning.** The implementation uses
+general/random/roads multipliers at 0 and parked at 1. The general setter also affects parked
+density, so these calls do not prove that parked spawning is unchanged. Pedestrian density is
+not overridden by this mod. See the probe log for the failed persistent-cap test and pending
+road-population experiment.
 
-```lua
-VEHICLE::SET_RANDOM_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME  f32->
-VEHICLE::SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME  f32->
-PED::SET_PED_DENSITY_MULTIPLIER_THIS_FRAME                 f32->
-```
-
-**Vehicle access** needs a handle. `PED::GET_VEHICLE_PED_IS_USING` has no signature in any
-source, so it was verified in game: `h,b->h` (ped, at-get-in, out handle) is correct, confirmed
-independently by the `vehicle_helpers` module shipped with VISE. It only returns a valid handle
-while the player is actually inside the car.
-
-**Health is 0..1 on this build, in both directions.** This cost two wrong runs:
+**Vehicle health is 0..1 on this build, in both directions.** This cost two wrong runs:
 
 - `SET_VEHICLE_ENGINE_HEALTH(h, 600)` clamps to `1.0`: the car is pristine, not wounded.
 - `SET_VEHICLE_ENGINE_HEALTH(h, 0.6)` is already fatal: the engine dies, then catches fire.
   GTA V's 0..1000 scale does not apply here, and 60% is past the wreck threshold.
 - A wounded-but-drivable car lives at **0.9 engine / 0.85 body**.
 
-**Setters land one tick late.** Reading back in the same tick returns the previous value, so
-every write is followed by a deferred read (`READ_DELAY = 0.25`) before anything is reported.
-Without it the toast announced 100% after writing 25%.
+**Setters land one tick late.** Reading back in the same tick returns the previous value, so every
+write is followed by a deferred read (`READ_DELAY = 0.25`) before anything is reported. Without it
+the toast announced 100% after writing 25%.
 
 **Broken-off parts have no reset native.** `SET_VEHICLE_FIXED` is the only path that reattaches
 them; the per-part numeric setters do not. A parts system that repairs one piece at a time
@@ -60,57 +86,39 @@ therefore cannot use `SET_VEHICLE_FIXED` without also resetting everything else.
 require a hotwire, and in doing so it disables the throttle until the minigame is done: the car
 starts and then does not move. Pass `false` for "get in and drive".
 
-## Test protocol
+**Door lock value `1` opens the door** and was confirmed in game; other enum values were never
+swept.
 
-1. Get in a car and press **NUMPAD8**. A toast reports engine %, body %, broken parts and tyre
-   state; the same line goes to `vise.log`.
-2. Press **NUMPAD9**. Engine drops to 0.9, body to 0.85, front tyre bursts. The car should still
-   drive: 0.9 is above the fire threshold.
-3. Press **NUMPAD6**. Everything returns to 100%, the tyre is refitted and broken parts are
-   reattached.
-4. **NUMPAD7** clears traffic; press again to restore it. The state persists across sessions in
-   `scripts/.data/vehicle-access.json`.
+## Feedback and logging
 
-## Known unknowns
+A `vise.gameui.notice` toast reports results. Two UI paths are avoided on this install:
 
-- The `SET_VEHICLE_DOORS_LOCKED` enum for this build. `1` is used (GTA V's "unlocked") and the
-  door does open, but the other values were never swept.
-- Which tyre index `SET_VEHICLE_TYRE_BURST` maps to which corner. `0` bursts a tyre; the corner
-  is unverified.
-- Whether the density multipliers also need `VEHICLE::_SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_CAP`
-  to reach exactly zero, or whether the multiplier alone is enough.
-- `GET_CLOSEST_VEHICLE`'s last argument is a filter flag word. `70` ("all vehicle classes" in
-  GTA V) is tried first and `0` is tried as a fallback; whichever one answers is stored in
-  `search_flags` so the probe is paid once. Neither value is confirmed by a signature.
+- The VISE overlay `draw_text` path renders nothing here.
+- `GameUI.hint` draws its own W/S/E/D navigation footer that captures the keyboard, which broke
+  steering mid-drive.
+
+A notice is passive: it appears, expires, never takes input.
+
+Bare function keys (F7/F8) were the first binding and were abandoned: `vise.input` only observes
+keys, it cannot swallow them, so every press also reached the game (F8 moved the clock from
+08:43 to 10:49). `MenuBridge.bind_key` chords do not block it either. Top-row digit keys are used; the game can still receive them.
 
 ## Watching it happen
 
-`vise.log` is written but buffered, so it looks frozen until enough lines accumulate. Two
-better channels:
+`vise.log` is buffered, so it looks frozen until enough lines accumulate. A live shell view is
+clearer than the in-game menu:
 
-- **In game:** press **F4** and open **Vanta Console**. Lines from `vanta_console.luau` are
-  pushed there every half second, and `-- clear --` empties it.
-- **From a shell:** `Get-Content <Larp>\bin\vise.log -Wait -Tail 20`.
+```powershell
+Get-Content 'E:\Games\Larp\bin\vise.log' -Wait -Tail 40 | Select-String 'vehicle-access'
+```
 
-Note that `scripts\reminder.luau` (a bundled example) logs a line per second and drowns
-everything else. It belongs in `scripts\.disabled\`.
+The bundled `scripts\reminder.luau` example logs a line per second and drowns everything else; it
+lives in `scripts\.disabled\` here.
 
-## Density turns off its own targets
+## Known unknowns
 
-`GET_CLOSEST_VEHICLE` searches the ambient vehicle pool. With the density system on (the
-default) that pool is empty, so the only vehicle a player could unlock is a mission or
-scripted one - which this native does not return. Measured with the player standing at a
-mission truck: 5/10/20/40 m returned a null handle, 80 m and above returned an ordinary car
-64.8 m away. The native was right every time; the streets were empty.
-
-## Block sweep
-
-`VEHICLE::GET_CLOSEST_VEHICLE` (`v3,f32,u64,i32->h`) has no "skip this handle" argument: it always
-returns the single closest vehicle, so asking it repeatedly from the same point returns the same
-car forever. The sweep therefore queries a grid of points around the player (3x3 at 18 m spacing,
-each with a 22 m radius) and de-duplicates by handle. Nine calls cover roughly a 90 m square.
-
-The next gap is not unlocking, it is **knowing what you unlocked**: there is no cheap
-`get model name` path in the catalog, so the toast counts cars instead of naming them. Vehicle
-condition per car - and therefore a real parts economy - needs the handle *and* the model, which
-is the next thing to sign.
+- The BOOL argument of `GET_VEHICLE_PED_IS_ENTERING`. Only `false` was exercised.
+- Which tyre index `SET_VEHICLE_TYRE_BURST` maps to which corner. `0` bursts a tyre; the corner
+  is unverified.
+- Whether road-population disable works globally and can be restored across script contexts.
+- Proximity-only unlock, repeat unlock, and wider traffic-filter regression tests remain pending.
