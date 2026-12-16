@@ -16,6 +16,8 @@ against an independent NativeDB for the same executable.
 > types are still unknown. The catalog never invents a signature: an entry is either
 > backed by a source file in `data/` or shown as `not documented`.
 
+**Community:** join the Vanta Discord at https://discord.gg/kn4qXazS9N
+
 ## Contents
 
 | Path | Description |
